@@ -105552,5 +105552,95 @@
         "type": "Standout vehicle",
         "description": "Rare spawn: loaded on a trailer hitched to a pickup, near Wasteland Off-Road. Lower the trailer, get in and unhitch it to drive away.",
         "screenshot": null
+    },
+    {
+        "id": "magazine-169",
+        "kind": "magazine",
+        "x": 511.8125,
+        "y": 541.34375,
+        "name": "Lights, Camera, Affirmative Action",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-170",
+        "kind": "magazine",
+        "x": 484.09375,
+        "y": 502.1875,
+        "name": "Lethal by Design",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-171",
+        "kind": "magazine",
+        "x": 484.25,
+        "y": 516.1875,
+        "name": "Orca: A Whole Different Animal",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-172",
+        "kind": "magazine",
+        "x": 490.84375,
+        "y": 474.4375,
+        "name": "Lights, Camera, Affirmative Action",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-173",
+        "kind": "magazine",
+        "x": 569.5,
+        "y": 453.3125,
+        "name": "Law & Litigation in Leonida",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-174",
+        "kind": "magazine",
+        "x": 564.15625,
+        "y": 453.75,
+        "name": "Help Me, Help You, Help Me",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-175",
+        "kind": "magazine",
+        "x": 471.375,
+        "y": 535.96875,
+        "name": "Children of Wizard Wang",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-176",
+        "kind": "magazine",
+        "x": 468.4375,
+        "y": 424.71875,
+        "name": "Help Me, Help You, Help Me",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-177",
+        "kind": "magazine",
+        "x": 351.8125,
+        "y": 608.09375,
+        "name": "Help Me, Help You, Help Me",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
     }
 ]
