@@ -46,7 +46,7 @@ function InViewRow(props: { item: Item }) {
         <span>
           <bdi>{props.item.label}</bdi>
           <small>
-            {props.item.l10n?.type ?? (props.item.type || app.data.catBy[props.item.kind].name)}
+            {app.typeName(props.item)}
             {done() ? t("foundSuffix") : ""}
           </small>
         </span>

@@ -1,5 +1,5 @@
 import { createContext, createEffect, createMemo, createSignal, createStore, untrack, useContext } from "solid-js";
-import type { Data } from "./data";
+import type { Data, Item } from "./data";
 import type { GuideMark, MapController } from "./map";
 import { readUrl, writeUrl, type Filters } from "./url";
 import { storage } from "./storage";
@@ -58,6 +58,8 @@ export function createAppState(data: Data) {
     progressOffer: init.progress ? decodeProgress(init.progress, progressIds) : undefined,
   });
   const [map, setMap] = createSignal<MapController>();
+  /** The location whose popup is open on the map, if any. */
+  const [openId, setOpenId] = createSignal<string>();
   const [moves, setMoves] = createSignal(0); // bumps on every pan and zoom, so view-dependent things follow
   let pendingFocus: string | undefined = init.id; // a search pick, or ?id=, made before the map is ready
 
@@ -123,6 +125,13 @@ export function createAppState(data: Data) {
     else pendingFocus = it.id;
   }
 
+  /** Whether a location counts towards progress: collectibles and activities. */
+  const trackable = (id: string) => !!data.catBy[itemById.get(id)?.kind ?? ""]?.pinnable;
+  const showGuides = () =>
+    setState((s) => {
+      s.panel.open = true;
+      s.panel.tab = GUIDES_TAB;
+    });
   const isFound = (id: string) => untrack(() => state.found).has(id);
   const toggleFound = (id: string): boolean => {
     const next = new Set(untrack(() => state.found));
@@ -149,14 +158,10 @@ export function createAppState(data: Data) {
       const now = data.merged.get(id) ?? id;
       return itemById.has(now) ? now : undefined;
     },
-    trackable: (id) => !!data.catBy[itemById.get(id)?.kind ?? ""]?.pinnable,
+    trackable,
     focus: (id) => focus(id),
     flyTo: (x, y) => untrack(map)?.flyTo(x, y),
-    showPanel: () =>
-      setState((s) => {
-        s.panel.open = true;
-        s.panel.tab = GUIDES_TAB;
-      }),
+    showPanel: showGuides,
   });
 
   /** The steps as the map draws them: the draft while editing, else the followed guide. Notes without a spot have no mark. */
@@ -186,6 +191,15 @@ export function createAppState(data: Data) {
     setState,
     map,
     setMap,
+    openId,
+    setOpenId,
+    trackable,
+    /** Opens the panel on the Guides tab. */
+    showGuides,
+    /** What a location is, in the interface language: its own type, else its category's name. */
+    typeName: (it: Item) => it.l10n?.type ?? (it.type || data.catBy[it.kind].name),
+    /** A link to the map as it is now: filters and view. */
+    viewLink: () => `${BASE}?${link()}`,
     moves,
     moved: () => setMoves((n) => n + 1),
     filters,
@@ -224,6 +238,23 @@ export function createAppState(data: Data) {
         s.panel.open = open;
       }),
     showKinds,
+    /** Changes some filters, as the Options menu and the ⌘K box do. */
+    setFilters: (change: Partial<Filters>) =>
+      setState((s) => {
+        Object.assign(s.filters, change);
+      }),
+    /** Whether the 100% checklist is on: just the categories the in-game completion list counts, found ones hidden. */
+    checklist() {
+      const ck = data.completionKinds;
+      return (
+        state.filters.hideFound && state.filters.kinds.size === ck.length && ck.every((k) => state.filters.kinds.has(k))
+      );
+    },
+    setChecklist: (on: boolean) =>
+      setState((s) => {
+        s.filters.kinds = new Set(on ? data.completionKinds : data.defaultKinds);
+        s.filters.hideFound = on;
+      }),
     /** Shows only one category and fits the map to it. */
     showOnly(kind: string) {
       setState((s) => {

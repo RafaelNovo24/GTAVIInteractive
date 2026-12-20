@@ -19,6 +19,7 @@ export function MapView() {
       toggleFound: (id) => app.toggleFound(id),
       onMove: app.moved,
       openPanel: () => app.setPanelOpen(true),
+      onOpen: (id) => app.setOpenId(id),
       onDistrict: (name) => app.showDistrict(name),
       inGuide: (id) => app.guides.includes(id),
       guideNext: (id) => app.guides.next(id),

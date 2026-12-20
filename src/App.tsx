@@ -5,6 +5,7 @@ import { MapView } from "./components/MapView";
 import { Panel } from "./components/Panel";
 import { EmbedDialog } from "./components/EmbedDialog";
 import { ProgressDialog } from "./components/ProgressDialog";
+import { Shortcuts } from "./components/Shortcuts";
 
 export function App(props: { data: Data }) {
   const app = createAppState(untrack(() => props.data)); // loaded once before render; never changes
@@ -48,6 +49,7 @@ export function App(props: { data: Data }) {
       <Panel />
       <EmbedDialog />
       <ProgressDialog />
+      {!app.init.embed && <Shortcuts />}
     </AppContext>
   );
 }

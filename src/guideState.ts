@@ -124,6 +124,12 @@ export function createGuideStore(deps: GuideDeps) {
     setFollowed({ guide, slug, inline });
   }
 
+  /** The followed guide's step at a location, or -1. */
+  function stepOf(id: string) {
+    const now = deps.resolve(id);
+    return untrack(followed)?.guide.steps.findIndex((s) => "id" in s && deps.resolve(s.id) === now) ?? -1;
+  }
+
   function go(i: number) {
     const step = untrack(followed)?.guide.steps[i];
     if (!step || untrack(statuses)[i] === "removed") return;
@@ -239,10 +245,7 @@ export function createGuideStore(deps: GuideDeps) {
       deps.storage.set(TICKS, latest);
     },
     /** Whether a location is a step of the guide being followed. */
-    includes(id: string) {
-      const now = deps.resolve(id);
-      return !!untrack(followed)?.guide.steps.some((s) => "id" in s && deps.resolve(s.id) === now);
-    },
+    includes: (id: string) => stepOf(id) >= 0,
     /** Goes to one step: its location's popup, a note's spot on the map, or a note without one in the Guides tab. */
     go,
     /**
@@ -258,6 +261,18 @@ export function createGuideStore(deps: GuideDeps) {
         if (after >= 0) return go(after);
       }
       go(cur);
+    },
+    /**
+     * Goes back one step: the one before the open location's step (fromId), else the one before the
+     * current step (the last one when the guide is done). Removed steps are skipped; on the first step it does nothing.
+     */
+    prev(fromId?: string) {
+      if (!untrack(followed)) return;
+      const at = fromId === undefined ? -1 : stepOf(fromId);
+      // Nothing open: back from the current step, or from past the last once every step is done.
+      const from = at >= 0 ? at : untrack(current) >= 0 ? untrack(current) : untrack(statuses).length;
+      const st = untrack(statuses);
+      for (let i = from - 1; i >= 0; i--) if (st[i] !== "removed") return go(i);
     },
   };
 }

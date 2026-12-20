@@ -53,6 +53,8 @@ export type MapOptions = {
   toggleFound(id: string): boolean;
   onMove(): void;
   openPanel(): void;
+  /** A location's popup opened (its id) or the popup closed (undefined). */
+  onOpen(id: string | undefined): void;
   /** A district outline or name was clicked. */
   onDistrict(name: string): void;
   /** Room the panel takes on its side (left, or right in a right-to-left language), so fitted views centre in the space beside it. */
@@ -620,6 +622,7 @@ export async function createMap(o: MapOptions) {
   pulseEl.className = "pulse";
   const pulse = new Marker({ element: pulseEl, anchor: "top-left" });
   let current: Popup | undefined;
+  let openId: string | undefined; // the location whose popup is open
   const tip = new Popup({ closeButton: false, closeOnClick: false, className: "tip", anchor: "bottom", offset: 28 });
 
   /** MapLibre popups don't pan into view; this keeps one clear of the panel and the screen edges. */
@@ -652,13 +655,23 @@ export async function createMap(o: MapOptions) {
     p.on("close", () => {
       if (current === p) {
         current = undefined;
+        if (openId) o.onOpen((openId = undefined));
         pulse.remove();
       }
     });
     panIntoView(p);
     return p;
   }
-  const openItem = (it: Item) => openPopup(at.get(it.id)!, popup(it), { minWidth: 280, offset: 22, ring: true });
+  const paintFound = (fb: HTMLButtonElement, on: boolean) => {
+    fb.setAttribute("aria-pressed", String(on));
+    fb.textContent = t(on ? "foundBtn" : "markFound");
+  };
+  const openItem = (it: Item) => {
+    const p = openPopup(at.get(it.id)!, popup(it), { minWidth: 280, offset: 22, ring: true });
+    openId = it.id;
+    o.onOpen(it.id);
+    return p;
+  };
 
   /** The description's prose, a stunt jump's challenge, then its labelled facts (take value, security...) as rows. */
   function describe(it: Item) {
@@ -709,30 +722,13 @@ export async function createMap(o: MapOptions) {
       </div>`;
     const fb = el.querySelector<HTMLButtonElement>(".found-btn");
     if (fb) {
-      const paint = (on: boolean) => {
-        fb.setAttribute("aria-pressed", String(on));
-        fb.textContent = t(on ? "foundBtn" : "markFound");
-      };
-      paint(o.isFound(it.id));
-      fb.onclick = () => paint(o.toggleFound(it.id));
+      paintFound(fb, o.isFound(it.id));
+      fb.onclick = () => paintFound(fb, o.toggleFound(it.id));
     }
-    // For collecting on the go: the closest one of the same category not yet found, within the filters.
     const next = el.querySelector<HTMLButtonElement>("[data-next]");
     if (next)
       next.onclick = () => {
-        const d = (x: Item) => (x.x - it.x) ** 2 + (x.y - it.y) ** 2;
-        const target = items
-          .filter(
-            (x) =>
-              x.kind === it.kind &&
-              x.id !== it.id &&
-              !o.isFound(x.id) &&
-              inDistrict(x, filters) &&
-              inEdition(x, filters),
-          )
-          .sort((a, b) => d(a) - d(b))[0];
-        if (target) controller.focus(target.id);
-        else next.textContent = t("allFoundHere");
+        if (!controller.nextNearby(it.id)) next.textContent = t("allFoundHere");
       };
     const menu = el.querySelector<HTMLElement>(".pop-menu")!;
     for (const a of menu.querySelectorAll("a")) a.addEventListener("click", () => menu.hidePopover());
@@ -972,6 +968,26 @@ export async function createMap(o: MapOptions) {
     /** Call after the found set changes: repaints pins and re-applies "hide found". */
     foundChanged() {
       render();
+      // Found can change from outside the popup too (the F key, the ⌘K box): keep its button in step.
+      const fb = current?.getElement()?.querySelector<HTMLButtonElement>(".found-btn");
+      if (fb && openId) paintFound(fb, o.isFound(openId));
+    },
+    /**
+     * For collecting on the go: opens the closest location of the same category not yet found, within the
+     * filters. False when there is none left.
+     */
+    nextNearby(id: string) {
+      const it = byId.get(id);
+      if (!it) return false;
+      const d = (x: Item) => (x.x - it.x) ** 2 + (x.y - it.y) ** 2;
+      const target = items
+        .filter(
+          (x) =>
+            x.kind === it.kind && x.id !== it.id && !o.isFound(x.id) && inDistrict(x, filters) && inEdition(x, filters),
+        )
+        .sort((a, b) => d(a) - d(b))[0];
+      if (target) controller.focus(target.id);
+      return !!target;
     },
     /** Zooms to a location and opens its popup, showing its category if it was hidden. */
     focus(id: string) {

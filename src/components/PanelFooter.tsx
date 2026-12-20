@@ -30,7 +30,7 @@ export function MoreMenu() {
       >
         {t("embedMap")}
       </button>
-      <button class="btn" type="button" onClick={(e) => void copy(`${BASE}?${app.link()}`, e.currentTarget)}>
+      <button class="btn" type="button" onClick={(e) => void copy(app.viewLink(), e.currentTarget)}>
         {t("copyLink")}
       </button>
       <select

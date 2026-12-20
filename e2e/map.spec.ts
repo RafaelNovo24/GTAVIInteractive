@@ -229,14 +229,15 @@ test("a place that is also a synced location shows once, with both sets of detai
   await expect(page.locator(".maplibregl-popup:not(.tip)")).toHaveCount(1);
 });
 
-test("pressing / jumps to the search box", async ({ page, isMobile }) => {
+test("pressing / opens the search box", async ({ page, isMobile }) => {
   test.skip(isMobile, "a keyboard shortcut");
   await page.goto("./");
   await mapReady(page);
   await page.locator("#map").click({ position: { x: 600, y: 400 } });
   await page.keyboard.press("/");
-  await expect(page.locator("#q")).toBeFocused();
-  await expect(page.locator("#q")).toHaveValue(""); // the "/" itself is not typed
+  const input = page.locator("dialog.palette input");
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue(""); // the "/" itself is not typed
 });
 
 const openPanel = async (page: Page) => {

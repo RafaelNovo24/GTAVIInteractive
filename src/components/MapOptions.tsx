@@ -1,5 +1,5 @@
 import { For, Show } from "solid-js";
-import type { Filters, Style } from "../url";
+import type { Style } from "../url";
 import { useApp } from "../state";
 import { copy } from "../copy";
 import { t } from "../i18n";
@@ -21,15 +21,6 @@ export function MapOptions() {
     const p = app.districtProgress(name);
     return t("districtProgress", { got: p.got, total: p.total });
   };
-  const set = (change: Partial<Filters>) =>
-    app.setState((s) => {
-      Object.assign(s.filters, change);
-    });
-  const ck = app.data.completionKinds;
-  const checklist = () =>
-    app.state.filters.hideFound &&
-    app.state.filters.kinds.size === ck.length &&
-    ck.every((k) => app.state.filters.kinds.has(k));
   const hiding = () => Number(app.state.filters.hideFound) + Number(!!app.state.filters.hideUltimate);
   return (
     <div class="bar">
@@ -42,7 +33,7 @@ export function MapOptions() {
                 name="style"
                 value={s.value}
                 checked={app.state.filters.style === s.value}
-                onChange={() => set({ style: s.value })}
+                onChange={() => app.setFilters({ style: s.value })}
               />{" "}
               {s.label()}
             </label>
@@ -62,7 +53,7 @@ export function MapOptions() {
             class="chip chip-on"
             type="button"
             aria-label={t("onlyDistrictLabel", { name: name(), progress: progress(name()) })}
-            onClick={() => set({ district: undefined })}
+            onClick={() => app.setFilters({ district: undefined })}
           >
             {t("onlyDistrict", { name: name(), progress: progress(name()) })} <span aria-hidden="true">×</span>
           </button>
@@ -73,25 +64,25 @@ export function MapOptions() {
           label={t("districts")}
           name="labels"
           checked={app.state.filters.labels}
-          onChange={(labels) => set({ labels })}
+          onChange={(labels) => app.setFilters({ labels })}
         />
         <Check
           label={t("hideFound")}
           name="hidefound"
           checked={app.state.filters.hideFound}
-          onChange={(hideFound) => set({ hideFound })}
+          onChange={(hideFound) => app.setFilters({ hideFound })}
         />
         <Check
           label={t("completionChecklist")}
           name="checklist"
-          checked={checklist()}
-          onChange={(on) => set({ kinds: new Set(on ? ck : app.data.defaultKinds), hideFound: on })}
+          checked={app.checklist()}
+          onChange={app.setChecklist}
         />
         <Check
           label={t("standardEdition")}
           name="edition"
           checked={!!app.state.filters.hideUltimate}
-          onChange={(hideUltimate) => set({ hideUltimate })}
+          onChange={(hideUltimate) => app.setFilters({ hideUltimate })}
         />
         <hr />
         <button

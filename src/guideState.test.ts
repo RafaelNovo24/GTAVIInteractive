@@ -157,6 +157,39 @@ describe("guide store", () => {
     expect(a.calls).toEqual(["focus b", "focus a", "focus a"]);
   });
 
+  it("prev(id) goes to the step before that location's, skipping removed ones, and stops at the first", () => {
+    const g: Guide = { ...guide, steps: [{ id: "a" }, { id: "gone" }, { id: "b" }] };
+    const a = setup({ resolve: (id) => (id === "gone" ? undefined : id) });
+    a.store.follow(g);
+    flush();
+    a.store.prev("b");
+    a.store.prev("a");
+    expect(a.calls).toEqual(["focus a"]);
+  });
+
+  it("prev() on a finished guide goes to the last step", () => {
+    const a = setup();
+    a.store.follow(guide);
+    flush();
+    a.store.tick(0);
+    a.store.tick(1);
+    a.store.tick(2);
+    flush();
+    a.store.prev();
+    expect(a.calls).toEqual(["fly 1,2"]);
+  });
+
+  it("prev() with nothing open goes to the step before the current one", () => {
+    const a = setup();
+    a.store.follow(guide);
+    flush();
+    a.store.tick(0);
+    a.store.tick(1);
+    flush();
+    a.store.prev();
+    expect(a.calls).toEqual(["focus b"]);
+  });
+
   it("next() and go() on a note with no spot open the Guides tab on that step and leave the map", () => {
     const a = setup();
     a.store.follow({ ...guide, steps: [{ note: "first" }, { id: "a" }, { note: "last" }] });

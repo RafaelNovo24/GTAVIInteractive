@@ -22,10 +22,38 @@ as the game has them. See [docs/i18n.md](docs/i18n.md).
 Search matches every word you type against a location's name, type, category, district, area, real-world
 counterpart and description, in the map's language and in English, ignoring case and accents (and, when nothing matches as typed, allowing a typo or two), so "ritz" finds the hotels based on Ritz-Carlton buildings and
 "card key lento" finds the cards in Key Lento. Results come in three groups: districts, categories (such as "WAiNK
-scans") and locations. Press `/` anywhere to jump to the box. Up and down move through the results, Enter picks one and Escape clears the box. Picking a category
+scans") and locations. Up and down move through the results, Enter picks one and Escape clears the box. Picking a category
 shows only that category. Picking a district, or clicking one on the map, shows only the locations inside it; the
 "Only <district>" chip in the panel counts how many of its collectibles and activities you have found ("Only Hamlet, 12
 of 71 found") and shows everything again when clicked. A `?district=` link opens zoomed to that district.
+
+### Keyboard shortcuts
+
+`⌘K` (Ctrl K off a Mac) or `/` opens a search box in the middle of the screen. It searches what the panel does and
+also lists actions: Share progress, Hide found, Base map, District names, 100% checklist, Standard edition, Side panel,
+Copy link, Embed map, and guide steps while following one. Toggles show whether they are on and stay open after Enter.
+Chips under the box (All, Locations, Districts, Categories, Actions, Guides) narrow the list; Tab and Shift+Tab move
+between them. With a location's card open and nothing typed, the box leads with that location: Copy link, and for a
+collectible or activity Mark as found and Next nearby. `?` lists every shortcut.
+
+| Key                  | Does                                             |
+| -------------------- | ------------------------------------------------ |
+| `⌘K` / `Ctrl K`, `/` | Search box                                       |
+| `?`                  | Shortcut list                                    |
+| `Esc`                | Close (the panel's search box: clear)            |
+| `+` `-`, arrows      | Zoom, pan (map focused)                          |
+| `F`                  | Mark the open location found                     |
+| `N`                  | Next nearby not found                            |
+| `H`                  | Hide found                                       |
+| `[`                  | Side panel                                       |
+| `J` / `K`            | Next / previous step of the guide being followed |
+
+The keys follow what other sites use: `⌘K` and `/` as on GitHub, Linear and Slack, `?` as on GitHub and Gmail,
+`J`/`K` as in Gmail, `[` as in Linear, `+`/`-` and arrows as in Google Maps. One-letter keys do nothing while
+typing in a field or with Ctrl, ⌘ or Alt held, and read the key's place on the keyboard, so they work on Russian and
+Arabic layouts too. They can be turned off in the `?` list (WCAG 2.1.4, for speech input); the choice is kept in the
+browser. Embeds have no shortcuts, so they never take keys from the page around them (`src/shortcuts.ts`,
+`src/components/Shortcuts.tsx`, `src/components/Palette.tsx`).
 
 The map is drawn on the GPU with [MapLibre GL JS](https://maplibre.org), pins included, so the panel's **In view** section lists the locations on screen as buttons, nearest
 the centre first. With a keyboard or screen reader, open it, pick a location, and focus moves into its popup.

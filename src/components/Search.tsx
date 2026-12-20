@@ -1,44 +1,35 @@
-import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, For, Show, type Accessor } from "solid-js";
 import { buildIndex, search } from "../search";
-import { useApp } from "../state";
+import { useApp, type AppState } from "../state";
+import type { Data, Item } from "../data";
 import { SearchIcon } from "./icons";
 import { t } from "../i18n";
+import { MOD } from "../shortcuts";
 
-type Option = { id: string; label: string; detail: string; icon?: string; pin?: boolean; run: () => void };
-type Group = { name: string; options: Option[] };
+export type Option = { id: string; label: string; detail?: string; icon?: string; pin?: boolean; run: () => void };
+export type Group = { key: "districts" | "categories" | "locations"; name: string; options: Option[] };
 
-/**
- * Finds districts, categories and locations by anything a player might type: a name, what it is, its
- * district or area, or the real-world place it is based on. Up and down move through the results,
- * Enter picks one, Escape clears. "/" anywhere on the page jumps here.
- */
-export function Search() {
-  const app = useApp();
-  const [query, setQuery] = createSignal("");
-  const [active, setActive] = createSignal(0);
-  const index = buildIndex(app.data.items, (kind) => `${app.data.catBy[kind].name} ${app.data.catBy[kind].orig}`);
+// One index for both search boxes, built on the first search rather than at load.
+const indexes = new WeakMap<Data, ReturnType<typeof buildIndex<Item>>>();
+const indexFor = (data: Data) => {
+  let index = indexes.get(data);
+  if (!index) {
+    index = buildIndex(data.items, (kind) => `${data.catBy[kind].name} ${data.catBy[kind].orig}`);
+    indexes.set(data, index);
+  }
+  return index;
+};
+
+/** Search results as groups of options, shared by the panel's search and the ⌘K box. */
+export function searchGroups(app: AppState, query: Accessor<string>) {
   const districts = app.data.districts.map((d) => d.name);
   const categories = app.data.shownKinds.map((k) => ({ kind: k.key, name: k.name, alt: k.orig }));
-  let input!: HTMLInputElement;
-
-  onSettled(() => {
-    const onSlash = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
-      e.preventDefault();
-      app.setPanelOpen(true);
-      input.focus();
-    };
-    document.addEventListener("keydown", onSlash);
-    return () => document.removeEventListener("keydown", onSlash);
-  });
-
-  const results = createMemo(() => search(index, query(), districts, categories));
+  const results = createMemo(() => search(query().trim() ? indexFor(app.data) : [], query(), districts, categories));
   const groups = createMemo((): Group[] => {
     const r = results();
     return [
       {
+        key: "districts" as const,
         name: t("groupDistricts"),
         options: r.districts.map((d) => {
           const { got, total } = app.districtProgress(d.name);
@@ -54,6 +45,7 @@ export function Search() {
         }),
       },
       {
+        key: "categories" as const,
         name: t("groupCategories"),
         options: r.categories.map((c) => ({
           id: `kind-${c.kind}`,
@@ -64,23 +56,32 @@ export function Search() {
         })),
       },
       {
+        key: "locations" as const,
         name: t("groupLocations"),
         options: r.items.map((it) => ({
           id: `item-${it.id}`,
           label: it.label,
-          detail: [
-            it.l10n?.type ?? (it.type || app.data.catBy[it.kind].name),
-            it.district,
-            app.state.found.has(it.id) && t("found"),
-          ]
-            .filter(Boolean)
-            .join(", "),
+          detail: [app.typeName(it), it.district, app.state.found.has(it.id) && t("found")].filter(Boolean).join(", "),
           icon: app.map()?.itemIcon(it),
           run: () => app.focus(it.id),
         })),
       },
     ].filter((g) => g.options.length > 0);
   });
+  return { results, groups };
+}
+
+/**
+ * Finds districts, categories and locations by anything a player might type: a name, what it is, its
+ * district or area, or the real-world place it is based on. Up and down move through the results,
+ * Enter picks one, Escape clears. ⌘K or "/" opens the same search in the middle of the screen (Palette).
+ */
+export function Search() {
+  const app = useApp();
+  const [query, setQuery] = createSignal("");
+  const [active, setActive] = createSignal(0);
+  const { results, groups } = searchGroups(app, query);
+
   const options = createMemo(() => groups().flatMap((g) => g.options));
   const searching = () => query().trim().length >= 2;
   const optionId = (i: number) => `search-option-${i}`;
@@ -94,8 +95,11 @@ export function Search() {
     else if (e.key === "Escape") setQuery("");
     else return;
     e.preventDefault();
-    document.getElementById(optionId(active()))?.scrollIntoView({ block: "nearest" });
   };
+
+  // Keeps the active row in sight as the arrows move it. An effect, because setActive is batched:
+  // active() read straight after it is still the old row.
+  createEffect(active, (i) => document.getElementById(optionId(i))?.scrollIntoView({ block: "nearest" }));
 
   return (
     <>
@@ -103,8 +107,6 @@ export function Search() {
         <SearchIcon />
         <input
           id="q"
-          ref={input}
-          aria-keyshortcuts="/"
           type="search"
           role="combobox"
           aria-label={t("searchLabel")}
@@ -122,7 +124,7 @@ export function Search() {
           onKeyDown={onKeyDown}
         />
         <kbd class="search-key" aria-hidden="true">
-          /
+          {MOD} K
         </kbd>
       </div>
       <Show when={results().fuzzy && options().length > 0}>
