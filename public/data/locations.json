@@ -105642,5 +105642,305 @@
         "type": "Magazine",
         "description": "",
         "screenshot": null
+    },
+    {
+        "id": "street-food-183",
+        "kind": "food",
+        "x": 480.21875,
+        "y": 506.9375,
+        "name": "Las Palomas Restaurant",
+        "type": "Street food",
+        "description": "Fast-Food counters are the quickest way to grab a meal on the go.",
+        "screenshot": "screenshots/gta6-street-food-183.webp"
+    },
+    {
+        "id": "street-food-191",
+        "kind": "food",
+        "x": 561.6875,
+        "y": 502.6875,
+        "name": "Chacey's - Ocean Beach",
+        "type": "Street food",
+        "description": "Food stall. It doesn't count as a fast food robbery.",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-192",
+        "kind": "food",
+        "x": 561.84375,
+        "y": 502.9375,
+        "name": "Burger Shot - Ocean Beach",
+        "type": "Street food",
+        "description": "Food stall. It doesn't count as a fast food robbery.",
+        "screenshot": null
+    },
+    {
+        "id": "bar-144",
+        "kind": "food",
+        "x": 574.84375,
+        "y": 475.875,
+        "name": "VYB Bar",
+        "type": "Bar",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "bar-145",
+        "kind": "food",
+        "x": 573.46875,
+        "y": 476.34375,
+        "name": "Doigt d'Or Lobby Bar",
+        "type": "Bar",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "gym-014",
+        "kind": "leisure",
+        "x": 438.34375,
+        "y": 684.4375,
+        "name": "Jason's Home Gym",
+        "type": "Gym",
+        "description": "Outside Jason's house: a weight bench and workout machines you can use.",
+        "screenshot": null
+    },
+    {
+        "id": "gym-015",
+        "kind": "leisure",
+        "x": 511.875,
+        "y": 542.125,
+        "name": "Penthouse Gym (Pegassi Residences)",
+        "type": "Gym",
+        "description": "In the penthouse of Pegassi Residences.",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-167",
+        "kind": "food",
+        "x": 425.5625,
+        "y": 382.9375,
+        "name": "Rib It Up",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-168",
+        "kind": "food",
+        "x": 311.71875,
+        "y": 500.53125,
+        "name": "The Toss Spot - Capri",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-169",
+        "kind": "food",
+        "x": 308.1875,
+        "y": 497.6875,
+        "name": "Better Bread",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-170",
+        "kind": "food",
+        "x": 359.15625,
+        "y": 304.1875,
+        "name": "Boiled Peanuts Stand",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-171",
+        "kind": "food",
+        "x": 337.09375,
+        "y": 556.75,
+        "name": "The Salty Nut Shack",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-172",
+        "kind": "food",
+        "x": 485.15625,
+        "y": 378.9375,
+        "name": "Boiled Peanuts Stand",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-173",
+        "kind": "food",
+        "x": 507.15625,
+        "y": 388.28125,
+        "name": "Big City Coconuts - Waning Sands",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-174",
+        "kind": "food",
+        "x": 509.03125,
+        "y": 388,
+        "name": "Brodies Snack Bar - Waning Sands",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-175",
+        "kind": "food",
+        "x": 508.71875,
+        "y": 385.9375,
+        "name": "Cup & Squeeze",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-176",
+        "kind": "food",
+        "x": 505.53125,
+        "y": 385.9375,
+        "name": "Re:Pear",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-177",
+        "kind": "food",
+        "x": 501.3125,
+        "y": 386.875,
+        "name": "Slushsquatch",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-178",
+        "kind": "food",
+        "x": 471.8125,
+        "y": 312,
+        "name": "Tropical Juice Stand",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-179",
+        "kind": "food",
+        "x": 439.59375,
+        "y": 392.84375,
+        "name": "Mamma B's Homemade Wine",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-180",
+        "kind": "food",
+        "x": 439.375,
+        "y": 393.59375,
+        "name": "The Salty Nut Shack",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-181",
+        "kind": "food",
+        "x": 439.625,
+        "y": 393.3125,
+        "name": "Cody's Famous Fresh Road Grill - Ambrosia",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-182",
+        "kind": "food",
+        "x": 305.9375,
+        "y": 503,
+        "name": "A-Roamer Wild Coffee",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-184",
+        "kind": "food",
+        "x": 505.21875,
+        "y": 513.3125,
+        "name": "Pollo Diablo - Downtown",
+        "type": "Street food",
+        "description": "Food stall. It doesn't count as a fast food robbery.",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-185",
+        "kind": "food",
+        "x": 294.03125,
+        "y": 503.375,
+        "name": "Coffee Bandstand",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-186",
+        "kind": "food",
+        "x": 298.03125,
+        "y": 506.8125,
+        "name": "Miller Designs",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-187",
+        "kind": "food",
+        "x": 502.34375,
+        "y": 503.1875,
+        "name": "Re:Pear",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-188",
+        "kind": "food",
+        "x": 297.75,
+        "y": 502.84375,
+        "name": "Rise and Roast",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-189",
+        "kind": "food",
+        "x": 297.46875,
+        "y": 507.53125,
+        "name": "Pip Slip",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-190",
+        "kind": "food",
+        "x": 362.6875,
+        "y": 373.28125,
+        "name": "Thrillbilly Mud Club Merch Stall",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
     }
 ]
