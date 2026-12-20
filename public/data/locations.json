@@ -105942,5 +105942,2025 @@
         "type": "Street food",
         "description": "",
         "screenshot": null
+    },
+    {
+        "id": "random-event-1039",
+        "kind": "event",
+        "x": 356,
+        "y": 307.84375,
+        "name": "Street Race Challenge (truck)",
+        "type": "Random event",
+        "description": "A truck challenges you to a race; it unlocks more races.",
+        "screenshot": "screenshots/gta6-random-event-1039.webp"
+    },
+    {
+        "id": "yellow-loot-box-1006",
+        "kind": "loot",
+        "x": 499.6875,
+        "y": 445.3125,
+        "name": "Yellow Loot Box (corner building roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof of the corner building.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1006.webp"
+    },
+    {
+        "id": "yellow-loot-box-1007",
+        "kind": "loot",
+        "x": 412.15625,
+        "y": 600.125,
+        "name": "Yellow Loot Box (sewage treatment plant)",
+        "type": "Yellow Loot Box",
+        "description": "Take the ladder up and head right.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1007.webp"
+    },
+    {
+        "id": "yellow-loot-box-1008",
+        "kind": "loot",
+        "x": 509.875,
+        "y": 328,
+        "name": "Yellow Loot Box (fallen tree)",
+        "type": "Yellow Loot Box",
+        "description": "On the fallen tree on the beach.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1008.webp"
+    },
+    {
+        "id": "yellow-loot-box-1009",
+        "kind": "loot",
+        "x": 304.15625,
+        "y": 515.96875,
+        "name": "Yellow Loot Box (phone box)",
+        "type": "Yellow Loot Box",
+        "description": "In the yellow phone box.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1009.webp"
+    },
+    {
+        "id": "random-event-1118",
+        "kind": "event",
+        "x": 418.125,
+        "y": 292.75,
+        "name": "Alvan's Ghost",
+        "type": "Random event",
+        "description": "A few in-game days after finishing the Missing Persons story, go back into the mine shaft at night: Alvan's ghost appears.",
+        "screenshot": "screenshots/gta6-random-event-1118.webp"
+    },
+    {
+        "id": "yellow-loot-box-1010",
+        "kind": "loot",
+        "x": 479.53125,
+        "y": 503.21875,
+        "name": "Yellow Loot Box (rooftop table)",
+        "type": "Yellow Loot Box",
+        "description": "On a table on the roof. Take the elevator to the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1010.webp"
+    },
+    {
+        "id": "hidden-package-444",
+        "kind": "package",
+        "x": 362.0625,
+        "y": 373.9375,
+        "name": "Weed (by the radio)",
+        "type": "Hidden package",
+        "description": "A bag of weed next to a radio and fireworks.",
+        "screenshot": "screenshots/gta6-hidden-package-444.webp"
+    },
+    {
+        "id": "hidden-package-445",
+        "kind": "package",
+        "x": 313.28125,
+        "y": 376.5625,
+        "name": "Cash (wall vent, Stash House)",
+        "type": "Hidden package",
+        "description": "Inside a wall vent on the main wall, opposite the back door. Use Focus to spot it.",
+        "screenshot": "screenshots/gta6-hidden-package-445.webp"
+    },
+    {
+        "id": "random-event-1040",
+        "kind": "event",
+        "x": 555.84375,
+        "y": 480.0625,
+        "name": "Homeless Woman Car Theft",
+        "type": "Random event",
+        "description": "A junkie asks you to help her steal a car.",
+        "screenshot": "screenshots/gta6-random-event-1040.webp"
+    },
+    {
+        "id": "random-event-1041",
+        "kind": "event",
+        "x": 489.40625,
+        "y": 544.375,
+        "name": "Man Being Tracked",
+        "type": "Random event",
+        "description": "A man leans against the Piker Financial Center building and asks to borrow some money, claiming he is being tracked.",
+        "screenshot": "screenshots/gta6-random-event-1041.webp"
+    },
+    {
+        "id": "hidden-package-446",
+        "kind": "package",
+        "x": 469.6875,
+        "y": 499.3125,
+        "name": "Cash Box (garage behind Hyper Ink)",
+        "type": "Hidden package",
+        "description": "In the garage behind the tattoo parlor. Break in through the garage door or through the back of the shop.",
+        "screenshot": "screenshots/gta6-hidden-package-446.webp"
+    },
+    {
+        "id": "hidden-package-447",
+        "kind": "package",
+        "x": 473.875,
+        "y": 525.28125,
+        "name": "Lockbox (ground-floor storage room)",
+        "type": "Hidden package",
+        "description": "In the back storage room on the ground floor.",
+        "screenshot": "screenshots/gta6-hidden-package-447.webp"
+    },
+    {
+        "id": "hidden-package-448",
+        "kind": "package",
+        "x": 572.53125,
+        "y": 456.28125,
+        "name": "Cash Box (Albany Hotel)",
+        "type": "Hidden package",
+        "description": "Inside the Albany Hotel. Enter through the grey door at the bottom left of the building, on the south side.",
+        "screenshot": "screenshots/gta6-hidden-package-448.webp"
+    },
+    {
+        "id": "yellow-loot-box-1011",
+        "kind": "loot",
+        "x": 507,
+        "y": 414.84375,
+        "name": "Yellow Loot Box (roof above the Welcome sign)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof above the Welcome sign.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1011.webp"
+    },
+    {
+        "id": "yellow-loot-box-1012",
+        "kind": "loot",
+        "x": 555.5,
+        "y": 446.34375,
+        "name": "Yellow Loot Box (Shunk billboard)",
+        "type": "Yellow Loot Box",
+        "description": "On the walkway of the Shunk Cosmetic Surgery billboard by the river.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1012.webp"
+    },
+    {
+        "id": "yellow-loot-box-1013",
+        "kind": "loot",
+        "x": 508.3125,
+        "y": 347.375,
+        "name": "Yellow Loot Box (hanging from a rope)",
+        "type": "Yellow Loot Box",
+        "description": "Hanging from a rope between the floors: shoot it down with a pistol.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1013.webp"
+    },
+    {
+        "id": "side-mission-043",
+        "kind": "other",
+        "x": 331.09375,
+        "y": 396.3125,
+        "name": "UFO Abduction (abandoned car)",
+        "type": "Side Mission",
+        "description": "An abandoned car sits on the roadside, all doors wide open, emitting strange electronic noises. A trail of discarded clothes leads into the nearby woods. Follow it deeper into the forest to uncover a... weird encounter.; Unlocked: Chapter 2",
+        "screenshot": "screenshots/gta6-side-mission-043.webp"
+    },
+    {
+        "id": "hidden-package-449",
+        "kind": "package",
+        "x": 298.34375,
+        "y": 512.09375,
+        "name": "Antibiotics, Wallet and Anabolics (Pet Pep Veterinary)",
+        "type": "Hidden package",
+        "description": "Antibiotics, a wallet with cash, an adrenaline shot and anabolics inside the Pet Pep veterinary clinic.",
+        "screenshot": "screenshots/gta6-hidden-package-449.webp"
+    },
+    {
+        "id": "random-event-1042",
+        "kind": "event",
+        "x": 486.8125,
+        "y": 530.03125,
+        "name": "Hungry Man in Your Car",
+        "type": "Random event",
+        "description": "A homeless man naps in your car when you come back from the gym.",
+        "screenshot": "screenshots/gta6-random-event-1042.webp"
+    },
+    {
+        "id": "random-event-1043",
+        "kind": "event",
+        "x": 310.6875,
+        "y": 423.71875,
+        "name": "Snake in the Trunk",
+        "type": "Random event",
+        "description": "A snake comes out of the trunk of the car.",
+        "screenshot": "screenshots/gta6-random-event-1043.webp"
+    },
+    {
+        "id": "yellow-loot-box-1014",
+        "kind": "loot",
+        "x": 474.65625,
+        "y": 478.65625,
+        "name": "Yellow Loot Box (by the air vent)",
+        "type": "Yellow Loot Box",
+        "description": "Next to an air vent and a plastic chair.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1014.webp"
+    },
+    {
+        "id": "random-event-1044",
+        "kind": "event",
+        "x": 528.84375,
+        "y": 471.6875,
+        "name": "Snake in the Trunk",
+        "type": "Random event",
+        "description": "A snake comes out of the trunk of the car.",
+        "screenshot": "screenshots/gta6-random-event-1044.webp"
+    },
+    {
+        "id": "yellow-loot-box-1015",
+        "kind": "loot",
+        "x": 525.46875,
+        "y": 555.90625,
+        "name": "Yellow Loot Box (roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1015.webp"
+    },
+    {
+        "id": "yellow-loot-box-1016",
+        "kind": "loot",
+        "x": 428.9375,
+        "y": 617.75,
+        "name": "Yellow Loot Box (rooftop table)",
+        "type": "Yellow Loot Box",
+        "description": "On a table on the roof of the building.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1016.webp"
+    },
+    {
+        "id": "random-event-1045",
+        "kind": "event",
+        "x": 484.0625,
+        "y": 483.71875,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1045.webp"
+    },
+    {
+        "id": "random-event-1046",
+        "kind": "event",
+        "x": 492.8125,
+        "y": 451.84375,
+        "name": "Banana Robbery",
+        "type": "Random event",
+        "description": "A guy holds up this farm market with a banana: defuse the situation or cheer him on.",
+        "screenshot": "screenshots/gta6-random-event-1046.webp"
+    },
+    {
+        "id": "random-event-1047",
+        "kind": "event",
+        "x": 378.78125,
+        "y": 283.15625,
+        "name": "Snake in the Trunk",
+        "type": "Random event",
+        "description": "A snake comes out of the trunk of the car.",
+        "screenshot": "screenshots/gta6-random-event-1047.webp"
+    },
+    {
+        "id": "random-event-1048",
+        "kind": "event",
+        "x": 488.21875,
+        "y": 522.25,
+        "name": "Tow Truck Road Rage",
+        "type": "Random event",
+        "description": "A man kicks a tow truck driver while his car is being hoisted. Fight the man to save the tow truck driver.",
+        "screenshot": "screenshots/gta6-random-event-1048.webp"
+    },
+    {
+        "id": "random-event-1049",
+        "kind": "event",
+        "x": 414.15625,
+        "y": 660.625,
+        "name": "Skunk Ape Sighting",
+        "type": "Random event",
+        "description": "The Skunk Ape kills a deer and runs off into the swamp with green smoke coming off it. Follow it and you pass out. Report the sighting to Kirk from your contacts.",
+        "screenshot": "screenshots/gta6-random-event-1049.webp"
+    },
+    {
+        "id": "yellow-loot-box-1017",
+        "kind": "loot",
+        "x": 565.5625,
+        "y": 472.78125,
+        "name": "Yellow Loot Box (rooftop billboard)",
+        "type": "Yellow Loot Box",
+        "description": "On the billboard on the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1017.webp"
+    },
+    {
+        "id": "yellow-loot-box-1018",
+        "kind": "loot",
+        "x": 476.25,
+        "y": 493.15625,
+        "name": "Yellow Loot Box (by the stairs)",
+        "type": "Yellow Loot Box",
+        "description": "Next to the stairs up to the door.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1018.webp"
+    },
+    {
+        "id": "random-event-1050",
+        "kind": "event",
+        "x": 458.6875,
+        "y": 587.125,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1050.webp"
+    },
+    {
+        "id": "yellow-loot-box-1019",
+        "kind": "loot",
+        "x": 565.78125,
+        "y": 475.6875,
+        "name": "Yellow Loot Box (highest roof platform)",
+        "type": "Yellow Loot Box",
+        "description": "On top of the highest roof platform.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1019.webp"
+    },
+    {
+        "id": "hidden-package-450",
+        "kind": "package",
+        "x": 472.0625,
+        "y": 481.125,
+        "name": "Weed (store storage room)",
+        "type": "Hidden package",
+        "description": "On the freezer in the storage room of the Xero Food Mart.",
+        "screenshot": "screenshots/gta6-hidden-package-450.webp"
+    },
+    {
+        "id": "yellow-loot-box-1020",
+        "kind": "loot",
+        "x": 491.65625,
+        "y": 466.125,
+        "name": "Yellow Loot Box (roof, south-west corner)",
+        "type": "Yellow Loot Box",
+        "description": "In the south-west corner of the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1020.webp"
+    },
+    {
+        "id": "random-event-1051",
+        "kind": "event",
+        "x": 442.84375,
+        "y": 476.9375,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1051.webp"
+    },
+    {
+        "id": "hidden-package-451",
+        "kind": "package",
+        "x": 472.625,
+        "y": 511.0625,
+        "name": "Cash (toilet tank)",
+        "type": "Hidden package",
+        "description": "Open the toilet tank in the bathroom.",
+        "screenshot": "screenshots/gta6-hidden-package-451.webp"
+    },
+    {
+        "id": "yellow-loot-box-1021",
+        "kind": "loot",
+        "x": 475.1875,
+        "y": 521.90625,
+        "name": "Yellow Loot Box (electrical room)",
+        "type": "Yellow Loot Box",
+        "description": "Inside the electrical room.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1021.webp"
+    },
+    {
+        "id": "yellow-loot-box-1022",
+        "kind": "loot",
+        "x": 496.375,
+        "y": 502.78125,
+        "name": "Yellow Loot Box (roof phone box)",
+        "type": "Yellow Loot Box",
+        "description": "In the phone box on the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1022.webp"
+    },
+    {
+        "id": "yellow-loot-box-1023",
+        "kind": "loot",
+        "x": 487.46875,
+        "y": 309.25,
+        "name": "Yellow Loot Box (2nd floor, by the white chair)",
+        "type": "Yellow Loot Box",
+        "description": "On the second floor, next to a white chair.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1023.webp"
+    },
+    {
+        "id": "yellow-loot-box-1024",
+        "kind": "loot",
+        "x": 487.34375,
+        "y": 308.6875,
+        "name": "Yellow Loot Box (roof, by the vent)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof, next to the vent.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1024.webp"
+    },
+    {
+        "id": "yellow-loot-box-1025",
+        "kind": "loot",
+        "x": 484.5,
+        "y": 311.21875,
+        "name": "Yellow Loot Box (by the railing)",
+        "type": "Yellow Loot Box",
+        "description": "Next to the railing.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1025.webp"
+    },
+    {
+        "id": "yellow-loot-box-1026",
+        "kind": "loot",
+        "x": 306.71875,
+        "y": 356.875,
+        "name": "Yellow Loot Box (bridge control office roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof of the bridge control office, reached from the railway tracks.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1026.webp"
+    },
+    {
+        "id": "random-event-1052",
+        "kind": "event",
+        "x": 469.9375,
+        "y": 489.09375,
+        "name": "Hungry Man in Your Car",
+        "type": "Random event",
+        "description": "A homeless man naps in your car when you come back from the gym.",
+        "screenshot": "screenshots/gta6-random-event-1052.webp"
+    },
+    {
+        "id": "random-event-1053",
+        "kind": "event",
+        "x": 554.15625,
+        "y": 492.40625,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1053.webp"
+    },
+    {
+        "id": "hidden-package-452",
+        "kind": "package",
+        "x": 273.5,
+        "y": 662.15625,
+        "name": "Weed (Burg Facility 4)",
+        "type": "Hidden package",
+        "description": "On the table inside the underwater facility.",
+        "screenshot": "screenshots/gta6-hidden-package-452.webp"
+    },
+    {
+        "id": "random-event-1119",
+        "kind": "event",
+        "x": 476.625,
+        "y": 315.90625,
+        "name": "Man Walking His Pet Fox",
+        "type": "Random event",
+        "description": "A man walks his pet fox down the street.",
+        "screenshot": "screenshots/gta6-random-event-1119.webp"
+    },
+    {
+        "id": "random-event-1120",
+        "kind": "event",
+        "x": 307.59375,
+        "y": 518.21875,
+        "name": "Corrupt Cops Stop a Woman (Golf Clubs)",
+        "type": "Random event",
+        "description": "Three cops pull over a woman, search her car and only find golf clubs, then rough her up over a broken taillight. Step in and they leave. It can happen in several places: once completed, it won't appear again.",
+        "screenshot": "screenshots/gta6-random-event-1120.webp"
+    },
+    {
+        "id": "yellow-loot-box-1027",
+        "kind": "loot",
+        "x": 485.75,
+        "y": 542.53125,
+        "name": "Yellow Loot Box (roof, Uncle Jack's Liquor)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof next to Uncle Jack's Liquor.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1027.webp"
+    },
+    {
+        "id": "random-event-1054",
+        "kind": "event",
+        "x": 491.1875,
+        "y": 466.625,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1054.webp"
+    },
+    {
+        "id": "yellow-loot-box-1028",
+        "kind": "loot",
+        "x": 490.25,
+        "y": 537.6875,
+        "name": "Yellow Loot Box (top roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the top roof, near the workers.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1028.webp"
+    },
+    {
+        "id": "hidden-package-453",
+        "kind": "package",
+        "x": 260.53125,
+        "y": 724,
+        "name": "Half Brick of Cocaine (flamingo hideout)",
+        "type": "Hidden package",
+        "description": "On a table inside, where the Cocaine Flamingo is.",
+        "screenshot": "screenshots/gta6-hidden-package-453.webp"
+    },
+    {
+        "id": "random-event-1055",
+        "kind": "event",
+        "x": 314.3125,
+        "y": 535.03125,
+        "name": "Plane Crash",
+        "type": "Random event",
+        "description": "Driving on the highway you see a small plane trailing black smoke. Follow it to where it crashes on the nearby hill.",
+        "screenshot": "screenshots/gta6-random-event-1055.webp"
+    },
+    {
+        "id": "random-event-1056",
+        "kind": "event",
+        "x": 439.6875,
+        "y": 487.53125,
+        "name": "Man Tied to a Chair",
+        "type": "Random event",
+        "description": "In this warehouse two men are torturing a tied-up plain-clothes police officer. Listen in, or kill them and untie the cop.",
+        "screenshot": "screenshots/gta6-random-event-1056.webp"
+    },
+    {
+        "id": "hidden-package-454",
+        "kind": "package",
+        "x": 512.625,
+        "y": 397.21875,
+        "name": "Crystal (garage shelf)",
+        "type": "Hidden package",
+        "description": "On the metal wire shelf at the back left of the garage.",
+        "screenshot": "screenshots/gta6-hidden-package-454.webp"
+    },
+    {
+        "id": "yellow-loot-box-1029",
+        "kind": "loot",
+        "x": 424.125,
+        "y": 705.5,
+        "name": "Yellow Loot Box (by the jacuzzi)",
+        "type": "Yellow Loot Box",
+        "description": "Next to the jacuzzi. People may be around.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1029.webp"
+    },
+    {
+        "id": "yellow-loot-box-1030",
+        "kind": "loot",
+        "x": 480.6875,
+        "y": 474.3125,
+        "name": "Yellow Loot Box (Rockridge communication tower)",
+        "type": "Yellow Loot Box",
+        "description": "In the yellow phone box at the top of the tower.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1030.webp"
+    },
+    {
+        "id": "yellow-loot-box-1031",
+        "kind": "loot",
+        "x": 427.59375,
+        "y": 703.40625,
+        "name": "Yellow Loot Box (roof, by the AC unit)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof, next to the AC unit.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1031.webp"
+    },
+    {
+        "id": "yellow-loot-box-1032",
+        "kind": "loot",
+        "x": 482.3125,
+        "y": 470.9375,
+        "name": "Yellow Loot Box (Aunt Zola's roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof of Aunt Zola's Soul Food, behind the billboard.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1032.webp"
+    },
+    {
+        "id": "side-mission-044",
+        "kind": "other",
+        "x": 520.8125,
+        "y": 393.5,
+        "name": "Manhunt (woman with a couch)",
+        "type": "Side Mission",
+        "description": "Help the woman with her couch and you get kidnapped into the game's take on the Saw movies.; Unlocked: Chapter 2",
+        "screenshot": "screenshots/gta6-side-mission-044.webp"
+    },
+    {
+        "id": "hidden-package-455",
+        "kind": "package",
+        "x": 485.5,
+        "y": 460.1875,
+        "name": "Cocaine Brick (back bedroom)",
+        "type": "Hidden package",
+        "description": "On the dresser in the back bedroom. The people sleeping inside turn hostile.",
+        "screenshot": "screenshots/gta6-hidden-package-455.webp"
+    },
+    {
+        "id": "yellow-loot-box-1033",
+        "kind": "loot",
+        "x": 462.0625,
+        "y": 572.28125,
+        "name": "Yellow Loot Box (south wall phone box)",
+        "type": "Yellow Loot Box",
+        "description": "On the south wall inside the lot of the \"Sell With A Click\" building.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1033.webp"
+    },
+    {
+        "id": "random-event-1057",
+        "kind": "event",
+        "x": 393.125,
+        "y": 280.03125,
+        "name": "Iguana Shooting Contest",
+        "type": "Random event",
+        "description": "Three \"ecologists\" are shooting pumpkins. They challenge you to a $250 contest: shoot the most iguanas after they release them from a cage.",
+        "screenshot": "screenshots/gta6-random-event-1057.webp"
+    },
+    {
+        "id": "yellow-loot-box-1034",
+        "kind": "loot",
+        "x": 488.96875,
+        "y": 509.40625,
+        "name": "Yellow Loot Box (rooftop, south-west corner)",
+        "type": "Yellow Loot Box",
+        "description": "Take the elevator up, then the stairs to the roof: south-west corner, in the fenced AC area.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1034.webp"
+    },
+    {
+        "id": "yellow-loot-box-1035",
+        "kind": "loot",
+        "x": 463.40625,
+        "y": 530.15625,
+        "name": "Yellow Loot Box (Dave's Pit Stop roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof of Dave's Pit Stop: the ladder is on the north side.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1035.webp"
+    },
+    {
+        "id": "hidden-package-456",
+        "kind": "package",
+        "x": 424.0625,
+        "y": 319.4375,
+        "name": "Weed (on the bench)",
+        "type": "Hidden package",
+        "description": "A package of weed on the bench.",
+        "screenshot": "screenshots/gta6-hidden-package-456.webp"
+    },
+    {
+        "id": "side-mission-045",
+        "kind": "other",
+        "x": 425.5,
+        "y": 609.3125,
+        "name": "Manhunt (woman with a couch)",
+        "type": "Side Mission",
+        "description": "Help the woman with her couch and you get kidnapped into the game's take on the Saw movies.; Unlocked: Chapter 2",
+        "screenshot": "screenshots/gta6-side-mission-045.webp"
+    },
+    {
+        "id": "yellow-loot-box-1036",
+        "kind": "loot",
+        "x": 446.75,
+        "y": 487.1875,
+        "name": "Yellow Loot Box (railway office barrels)",
+        "type": "Yellow Loot Box",
+        "description": "On the barrels on the railway side of the building.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1036.webp"
+    },
+    {
+        "id": "cafe-takeout-123",
+        "kind": "food",
+        "x": 348.6875,
+        "y": 620,
+        "name": "Queen's Cream",
+        "type": "Cafe Takeout",
+        "description": "Touristy seaside dessert shop serving ice cream and shakes to go.",
+        "screenshot": null
+    },
+    {
+        "id": "yellow-loot-box-1003",
+        "kind": "loot",
+        "x": 220.875,
+        "y": 388.9375,
+        "name": "Yellow Loot Box (under the dock)",
+        "type": "Yellow Loot Box",
+        "description": "Under the wooden dock.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1003.webp"
+    },
+    {
+        "id": "yellow-loot-box-1037",
+        "kind": "loot",
+        "x": 431.75,
+        "y": 419.9375,
+        "name": "Yellow Loot Box (abandoned gas station)",
+        "type": "Yellow Loot Box",
+        "description": "Inside the cage at the corner of the building.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1037.webp"
+    },
+    {
+        "id": "random-event-1058",
+        "kind": "event",
+        "x": 492.9375,
+        "y": 477.375,
+        "name": "Kitty Claps",
+        "type": "Random event",
+        "description": "A woman gets into your car and takes a photo of herself for Snapmatic.",
+        "screenshot": "screenshots/gta6-random-event-1058.webp"
+    },
+    {
+        "id": "yellow-loot-box-1038",
+        "kind": "loot",
+        "x": 429.96875,
+        "y": 481.71875,
+        "name": "Yellow Loot Box (LPL substation)",
+        "type": "Yellow Loot Box",
+        "description": "On a chair in the corner of the larger room.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1038.webp"
+    },
+    {
+        "id": "random-event-1059",
+        "kind": "event",
+        "x": 479.125,
+        "y": 530.34375,
+        "name": "Help the Sahara Delivery Driver",
+        "type": "Random event",
+        "description": "Deliver 3 packages for a broken-down Sahara driver.",
+        "screenshot": "screenshots/gta6-random-event-1059.webp"
+    },
+    {
+        "id": "random-event-1060",
+        "kind": "event",
+        "x": 494.34375,
+        "y": 523.28125,
+        "name": "Paranoid Beggar",
+        "type": "Random event",
+        "description": "A beggar asks for money and says he is being followed. He gets shot and drops a ticket with a diagram on the back.",
+        "screenshot": "screenshots/gta6-random-event-1060.webp"
+    },
+    {
+        "id": "random-event-1061",
+        "kind": "event",
+        "x": 473.71875,
+        "y": 533.65625,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1061.webp"
+    },
+    {
+        "id": "random-event-1062",
+        "kind": "event",
+        "x": 360.09375,
+        "y": 397.5625,
+        "name": "Paleo Bro",
+        "type": "Random event",
+        "description": "After the caveman deals with a panther, he challenges you to a race.",
+        "screenshot": "screenshots/gta6-random-event-1062.webp"
+    },
+    {
+        "id": "random-event-1063",
+        "kind": "event",
+        "x": 439.71875,
+        "y": 614.75,
+        "name": "Self-Driving Car Security System",
+        "type": "Random event",
+        "description": "Steal the car and its anti-theft system takes over: it locks the doors and windows and drives you to the police station. It is not tied to this spot: it can happen with other cars too, such as the Coil Raiden.",
+        "screenshot": "screenshots/gta6-random-event-1063.webp"
+    },
+    {
+        "id": "random-event-1121",
+        "kind": "event",
+        "x": 576.75,
+        "y": 461.875,
+        "name": "Sleeper Agent Accuser",
+        "type": "Random event",
+        "description": "Behind the hotel, a man accuses you of being an alien sleeper agent.",
+        "screenshot": "screenshots/gta6-random-event-1121.webp"
+    },
+    {
+        "id": "yellow-loot-box-1039",
+        "kind": "loot",
+        "x": 463.21875,
+        "y": 508.28125,
+        "name": "Yellow Loot Box (fire station roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof of the fire station, next to the red door.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1039.webp"
+    },
+    {
+        "id": "random-event-1064",
+        "kind": "event",
+        "x": 504.15625,
+        "y": 439.21875,
+        "name": "Hungry Man in Your Car",
+        "type": "Random event",
+        "description": "A homeless man naps in your car when you come back from the gym.",
+        "screenshot": "screenshots/gta6-random-event-1064.webp"
+    },
+    {
+        "id": "random-event-1065",
+        "kind": "event",
+        "x": 418.15625,
+        "y": 611.46875,
+        "name": "Snake in the Trunk",
+        "type": "Random event",
+        "description": "A snake comes out of the trunk of the car.",
+        "screenshot": "screenshots/gta6-random-event-1065.webp"
+    },
+    {
+        "id": "random-event-1066",
+        "kind": "event",
+        "x": 462.0625,
+        "y": 497.8125,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1066.webp"
+    },
+    {
+        "id": "random-event-1067",
+        "kind": "event",
+        "x": 323.46875,
+        "y": 749.15625,
+        "name": "Finbuster Sales Pitch",
+        "type": "Random event",
+        "description": "A man pitches an EMP device. Blow it up, hide the bodies and get the police to leave.",
+        "screenshot": "screenshots/gta6-random-event-1067.webp"
+    },
+    {
+        "id": "random-event-1068",
+        "kind": "event",
+        "x": 326.71875,
+        "y": 629.34375,
+        "name": "Cool Dog on a Jet Ski",
+        "type": "Random event",
+        "description": "Jump off a boat in this area and swim for a moment until you hear a dog barking. Turn around to find a dog on a jet ski: hop on and he takes you to a dog island.",
+        "screenshot": "screenshots/gta6-random-event-1068.webp"
+    },
+    {
+        "id": "yellow-loot-box-1040",
+        "kind": "loot",
+        "x": 488.875,
+        "y": 504.8125,
+        "name": "Yellow Loot Box (rooftop vent)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof, beside the vent.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1040.webp"
+    },
+    {
+        "id": "yellow-loot-box-1041",
+        "kind": "loot",
+        "x": 480.21875,
+        "y": 410.8125,
+        "name": "Yellow Loot Box (pump hut)",
+        "type": "Yellow Loot Box",
+        "description": "Inside the hut, between the two pumps.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1041.webp"
+    },
+    {
+        "id": "yellow-loot-box-1042",
+        "kind": "loot",
+        "x": 475.40625,
+        "y": 473.75,
+        "name": "Yellow Loot Box (collapsed roof beams)",
+        "type": "Yellow Loot Box",
+        "description": "On the beams of the collapsed roof: it can't be opened from the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1042.webp"
+    },
+    {
+        "id": "yellow-loot-box-1043",
+        "kind": "loot",
+        "x": 483.78125,
+        "y": 574.9375,
+        "name": "Yellow Loot Box (under the boat)",
+        "type": "Yellow Loot Box",
+        "description": "Under the boat with the blue tarp.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1043.webp"
+    },
+    {
+        "id": "yellow-loot-box-1044",
+        "kind": "loot",
+        "x": 487.84375,
+        "y": 487.25,
+        "name": "Yellow Loot Box (roof phone box)",
+        "type": "Yellow Loot Box",
+        "description": "In the phone box in the walled section of the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1044.webp"
+    },
+    {
+        "id": "yellow-loot-box-1045",
+        "kind": "loot",
+        "x": 469,
+        "y": 367.40625,
+        "name": "Yellow Loot Box (roof, by the stunt jump)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof, next to the stunt jump.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1045.webp"
+    },
+    {
+        "id": "random-event-1069",
+        "kind": "event",
+        "x": 482.65625,
+        "y": 473.125,
+        "name": "Cigarette Tip-Off",
+        "type": "Random event",
+        "description": "An older man by a trailer asks for a cigarette; give him one and he tells you about a San4San studio.",
+        "screenshot": "screenshots/gta6-random-event-1069.webp"
+    },
+    {
+        "id": "yellow-loot-box-1046",
+        "kind": "loot",
+        "x": 568,
+        "y": 525.3125,
+        "name": "Yellow Loot Box (Ocean Beach Park)",
+        "type": "Yellow Loot Box",
+        "description": "On a table.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1046.webp"
+    },
+    {
+        "id": "random-event-1070",
+        "kind": "event",
+        "x": 506.40625,
+        "y": 444.09375,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1070.webp"
+    },
+    {
+        "id": "hidden-package-457",
+        "kind": "package",
+        "x": 556.34375,
+        "y": 446.25,
+        "name": "Cash Envelope (reception desk)",
+        "type": "Hidden package",
+        "description": "An envelope of cash behind the receptionist's desk.",
+        "screenshot": "screenshots/gta6-hidden-package-457.webp"
+    },
+    {
+        "id": "random-event-1071",
+        "kind": "event",
+        "x": 485.375,
+        "y": 543.375,
+        "name": "ATM Theft",
+        "type": "Random event",
+        "description": "At night, thieves rip the ATM out with a tow truck.",
+        "screenshot": "screenshots/gta6-random-event-1071.webp"
+    },
+    {
+        "id": "random-event-1072",
+        "kind": "event",
+        "x": 419.90625,
+        "y": 711.375,
+        "name": "Cigarette Trick",
+        "type": "Random event",
+        "description": "A man shows you a cigarette trick if you give him a cigarette.",
+        "screenshot": "screenshots/gta6-random-event-1072.webp"
+    },
+    {
+        "id": "yellow-loot-box-1047",
+        "kind": "loot",
+        "x": 409.0625,
+        "y": 544.25,
+        "name": "Yellow Loot Box (VCAI security stop)",
+        "type": "Yellow Loot Box",
+        "description": "Inside the security booth.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1047.webp"
+    },
+    {
+        "id": "random-event-1073",
+        "kind": "event",
+        "x": 313.25,
+        "y": 402.28125,
+        "name": "Kolt & Associates Ambush (store)",
+        "type": "Random event",
+        "description": "While you are inside, someone on the phone says \"she's walking in the store right now\". When you walk out, several Kolt & Associates members shoot at you.",
+        "screenshot": "screenshots/gta6-random-event-1073.webp"
+    },
+    {
+        "id": "yellow-loot-box-1048",
+        "kind": "loot",
+        "x": 361.21875,
+        "y": 493.03125,
+        "name": "Yellow Loot Box (top of the tower)",
+        "type": "Yellow Loot Box",
+        "description": "On the platform at the top of the tower.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1048.webp"
+    },
+    {
+        "id": "yellow-loot-box-1049",
+        "kind": "loot",
+        "x": 516.875,
+        "y": 531.96875,
+        "name": "Yellow Loot Box (rooftop)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1049.webp"
+    },
+    {
+        "id": "random-event-1074",
+        "kind": "event",
+        "x": 533.96875,
+        "y": 450.34375,
+        "name": "Highway Crash and Car Theft",
+        "type": "Random event",
+        "description": "After a three-car crash, two people steal one of the cars. Follow them to a parking lot: they attack you and drop a bag of loot.",
+        "screenshot": "screenshots/gta6-random-event-1074.webp"
+    },
+    {
+        "id": "random-event-1075",
+        "kind": "event",
+        "x": 371.4375,
+        "y": 504.8125,
+        "name": "Cashier Wants Your Gun",
+        "type": "Random event",
+        "description": "If you rob him, the cashier asks to hold your gun.",
+        "screenshot": "screenshots/gta6-random-event-1075.webp"
+    },
+    {
+        "id": "random-event-1076",
+        "kind": "event",
+        "x": 572.875,
+        "y": 487.90625,
+        "name": "Drug Bust (Focus event)",
+        "type": "Random event",
+        "description": "Cops bust a woman making a sale, and one of them hints at keeping the drugs. Seen around 10:30 pm.",
+        "screenshot": "screenshots/gta6-random-event-1076.webp"
+    },
+    {
+        "id": "yellow-loot-box-1050",
+        "kind": "loot",
+        "x": 485.71875,
+        "y": 484.9375,
+        "name": "Yellow Loot Box (roof by the police station)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof: use the truck at the back to climb up.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1050.webp"
+    },
+    {
+        "id": "random-event-1077",
+        "kind": "event",
+        "x": 566.1875,
+        "y": 491.46875,
+        "name": "Cop Shoots Cop",
+        "type": "Random event",
+        "description": "A cop shoots another cop trying to shoot a civilian escaping through the vehicle window,",
+        "screenshot": "screenshots/gta6-random-event-1077.webp"
+    },
+    {
+        "id": "yellow-loot-box-1051",
+        "kind": "loot",
+        "x": 484.0625,
+        "y": 299,
+        "name": "Yellow Loot Box (roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1051.webp"
+    },
+    {
+        "id": "random-event-1078",
+        "kind": "event",
+        "x": 571.28125,
+        "y": 510.625,
+        "name": "Tow Truck Road Rage",
+        "type": "Random event",
+        "description": "A man kicks a tow truck driver while his car is being hoisted. Fight the man to save the tow truck driver.",
+        "screenshot": "screenshots/gta6-random-event-1078.webp"
+    },
+    {
+        "id": "random-event-1079",
+        "kind": "event",
+        "x": 430.5625,
+        "y": 611.78125,
+        "name": "Woman Asks for a Cigarette",
+        "type": "Random event",
+        "description": "A woman asks you for a cigarette, talks about the M7 gang members and tells you to be careful.",
+        "screenshot": "screenshots/gta6-random-event-1079.webp"
+    },
+    {
+        "id": "yellow-loot-box-1052",
+        "kind": "loot",
+        "x": 559.0625,
+        "y": 447.6875,
+        "name": "Yellow Loot Box (Bonita Court Garage roof)",
+        "type": "Yellow Loot Box",
+        "description": "In the phone box on the roof. Climb the ladder on the left by the stairs, then jump across.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1052.webp"
+    },
+    {
+        "id": "hidden-package-458",
+        "kind": "package",
+        "x": 482.0625,
+        "y": 307.5,
+        "name": "Cash Box (employee break room)",
+        "type": "Hidden package",
+        "description": "Inside the employee building, on the left, on top of the microwave. The employees turn hostile.",
+        "screenshot": "screenshots/gta6-hidden-package-458.webp"
+    },
+    {
+        "id": "random-event-1080",
+        "kind": "event",
+        "x": 335.875,
+        "y": 453.96875,
+        "name": "Iguana Shooting Contest",
+        "type": "Random event",
+        "description": "Three \"ecologists\" are shooting pumpkins. They challenge you to a $250 contest: shoot the most iguanas after they release them from a cage.",
+        "screenshot": "screenshots/gta6-random-event-1080.webp"
+    },
+    {
+        "id": "yellow-loot-box-1053",
+        "kind": "loot",
+        "x": 429.78125,
+        "y": 697.875,
+        "name": "Yellow Loot Box (apartment courtyard)",
+        "type": "Yellow Loot Box",
+        "description": "In the small ground-floor courtyard of the apartments, behind the wall with the apartments 1-6 sign.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1053.webp"
+    },
+    {
+        "id": "random-event-1081",
+        "kind": "event",
+        "x": 333.0625,
+        "y": 408.875,
+        "name": "Beefslap Needs a Ride",
+        "type": "Random event",
+        "description": "A race driver has broken down on the side of the road and asks for a ride to a race before it's too late.",
+        "screenshot": "screenshots/gta6-random-event-1081.webp"
+    },
+    {
+        "id": "yellow-loot-box-1004",
+        "kind": "loot",
+        "x": 329.15625,
+        "y": 410.09375,
+        "name": "Yellow Loot Box (by the well)",
+        "type": "Yellow Loot Box",
+        "description": "Next to the old well.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1004.webp"
+    },
+    {
+        "id": "yellow-loot-box-1005",
+        "kind": "loot",
+        "x": 317.34375,
+        "y": 725.25,
+        "name": "Yellow Loot Box (Coast Guard Station)",
+        "type": "Yellow Loot Box",
+        "description": "Through the open door at the back of the Coast Guard Station, above the electrical panel.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1005.webp"
+    },
+    {
+        "id": "yellow-loot-box-1054",
+        "kind": "loot",
+        "x": 561.1875,
+        "y": 429.625,
+        "name": "Yellow Loot Box (Brandy Carmine Hotel roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the left side of the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1054.webp"
+    },
+    {
+        "id": "random-event-1082",
+        "kind": "event",
+        "x": 475.5625,
+        "y": 511,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1082.webp"
+    },
+    {
+        "id": "hidden-package-459",
+        "kind": "package",
+        "x": 482.3125,
+        "y": 580.5,
+        "name": "Cash Box (City Hall office)",
+        "type": "Hidden package",
+        "description": "Through the City Hall back door, straight on and then right into the storage room; the cash box is in the office.",
+        "screenshot": "screenshots/gta6-hidden-package-459.webp"
+    },
+    {
+        "id": "hidden-package-460",
+        "kind": "package",
+        "x": 467.9375,
+        "y": 485.9375,
+        "name": "Weed (storage room, by the exit door)",
+        "type": "Hidden package",
+        "description": "On the west side of the storage room, next to the exit door.",
+        "screenshot": "screenshots/gta6-hidden-package-460.webp"
+    },
+    {
+        "id": "random-event-1083",
+        "kind": "event",
+        "x": 563.25,
+        "y": 432.21875,
+        "name": "Give Two Women a Ride",
+        "type": "Random event",
+        "description": "They ask you to drive them to Ocean Drive and cruise there for a while, then on to their next stop.",
+        "screenshot": "screenshots/gta6-random-event-1083.webp"
+    },
+    {
+        "id": "random-event-1084",
+        "kind": "event",
+        "x": 566.40625,
+        "y": 506.03125,
+        "name": "Cigarette Trick",
+        "type": "Random event",
+        "description": "A man shows you a cigarette trick if you give him a cigarette.",
+        "screenshot": "screenshots/gta6-random-event-1084.webp"
+    },
+    {
+        "id": "random-event-1085",
+        "kind": "event",
+        "x": 568.59375,
+        "y": 506.46875,
+        "name": "Robbed at the ATM",
+        "type": "Random event",
+        "description": "A man in a floral shirt pulls a gun as you start a deposit and demands all your cash. Hand it over, or refuse and he tries to kill you.",
+        "screenshot": "screenshots/gta6-random-event-1085.webp"
+    },
+    {
+        "id": "random-event-1086",
+        "kind": "event",
+        "x": 344.96875,
+        "y": 303.03125,
+        "name": "Final Chapter Beating",
+        "type": "Random event",
+        "description": "Two 'Final Chapter' members punching a bleeding man and talk about their vest. If you kill them, he will thank you and gives you the illegal operation \"Hog Stars Garage.\" Time: 10 pm",
+        "screenshot": "screenshots/gta6-random-event-1086.webp"
+    },
+    {
+        "id": "yellow-loot-box-1055",
+        "kind": "loot",
+        "x": 427.59375,
+        "y": 698.125,
+        "name": "Yellow Loot Box (on top of the AC unit)",
+        "type": "Yellow Loot Box",
+        "description": "Upstairs, outside, on top of the AC unit: shoot it down.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1055.webp"
+    },
+    {
+        "id": "random-event-1087",
+        "kind": "event",
+        "x": 436.34375,
+        "y": 476.09375,
+        "name": "Snake in the Trunk",
+        "type": "Random event",
+        "description": "A snake comes out of the trunk of the car.",
+        "screenshot": "screenshots/gta6-random-event-1087.webp"
+    },
+    {
+        "id": "yellow-loot-box-1056",
+        "kind": "loot",
+        "x": 488.5,
+        "y": 543.28125,
+        "name": "Yellow Loot Box (phone box by the helipad)",
+        "type": "Yellow Loot Box",
+        "description": "In the phone box next to the helipad.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1056.webp"
+    },
+    {
+        "id": "hidden-package-461",
+        "kind": "package",
+        "x": 566.1875,
+        "y": 451.75,
+        "name": "Cocaine (abandoned boat)",
+        "type": "Hidden package",
+        "description": "In the abandoned boat in the middle of the island. Move the metal sheet to find cocaine and a yellow loot box.",
+        "screenshot": "screenshots/gta6-hidden-package-461.webp"
+    },
+    {
+        "id": "random-event-1088",
+        "kind": "event",
+        "x": 426.125,
+        "y": 484.5,
+        "name": "Woman with a Broken-Down Car",
+        "type": "Random event",
+        "description": "A woman with a damaged car refuses help and gets aggressive. There is a stash in the trunk.",
+        "screenshot": "screenshots/gta6-random-event-1088.webp"
+    },
+    {
+        "id": "yellow-loot-box-1057",
+        "kind": "loot",
+        "x": 427.5625,
+        "y": 618.9375,
+        "name": "Yellow Loot Box (gym roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof of the gym.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1057.webp"
+    },
+    {
+        "id": "yellow-loot-box-1058",
+        "kind": "loot",
+        "x": 564.625,
+        "y": 507.84375,
+        "name": "Yellow Loot Box (roof, by the umbrella)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof, near the umbrella.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1058.webp"
+    },
+    {
+        "id": "random-event-1089",
+        "kind": "event",
+        "x": 484.09375,
+        "y": 469.09375,
+        "name": "Car Accident Police Check",
+        "type": "Random event",
+        "description": "A car on its roof after another car smashed into it, with a sheriff dealing with it. The trunk contents are random.",
+        "screenshot": "screenshots/gta6-random-event-1089.webp"
+    },
+    {
+        "id": "yellow-loot-box-1059",
+        "kind": "loot",
+        "x": 536.5,
+        "y": 528.375,
+        "name": "Yellow Loot Box (barrel by the portable toilet)",
+        "type": "Yellow Loot Box",
+        "description": "On top of a barrel next to a portable toilet.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1059.webp"
+    },
+    {
+        "id": "random-event-1090",
+        "kind": "event",
+        "x": 418.625,
+        "y": 709.71875,
+        "name": "Cigarette Trick",
+        "type": "Random event",
+        "description": "A man shows you a cigarette trick if you give him a cigarette.",
+        "screenshot": "screenshots/gta6-random-event-1090.webp"
+    },
+    {
+        "id": "random-event-1091",
+        "kind": "event",
+        "x": 425.21875,
+        "y": 465.59375,
+        "name": "Bridge Jump",
+        "type": "Random event",
+        "description": "A group asks you to jump into the water with them. You can accept or leave. A member reports that if you jump, they steal your car.",
+        "screenshot": "screenshots/gta6-random-event-1091.webp"
+    },
+    {
+        "id": "yellow-loot-box-1060",
+        "kind": "loot",
+        "x": 500.375,
+        "y": 525.34375,
+        "name": "Yellow Loot Box (bridge pillar)",
+        "type": "Yellow Loot Box",
+        "description": "Under the bridge, on top of the pillar: shoot it down with a silenced gun.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1060.webp"
+    },
+    {
+        "id": "yellow-loot-box-1061",
+        "kind": "loot",
+        "x": 289.625,
+        "y": 706.15625,
+        "name": "Yellow Loot Box (building by the pond)",
+        "type": "Yellow Loot Box",
+        "description": "Next to the small building by the pond.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1061.webp"
+    },
+    {
+        "id": "hidden-package-462",
+        "kind": "package",
+        "x": 471.6875,
+        "y": 487,
+        "name": "Cannabis Vape Oil (garage)",
+        "type": "Hidden package",
+        "description": "Two packages on the left side of the garage, next to the moped.",
+        "screenshot": "screenshots/gta6-hidden-package-462.webp"
+    },
+    {
+        "id": "yellow-loot-box-1062",
+        "kind": "loot",
+        "x": 445.15625,
+        "y": 548.5625,
+        "name": "Yellow Loot Box (airport office)",
+        "type": "Yellow Loot Box",
+        "description": "On a metal step ladder next to a computer desk in a small office at Vice City International Airport.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1062.webp"
+    },
+    {
+        "id": "random-event-1092",
+        "kind": "event",
+        "x": 393.875,
+        "y": 614.71875,
+        "name": "Skunk Ape Sighting",
+        "type": "Random event",
+        "description": "The Skunk Ape kills a deer and runs off into the swamp with green smoke coming off it. Follow it and you pass out. Report the sighting to Kirk from your contacts.",
+        "screenshot": "screenshots/gta6-random-event-1092.webp"
+    },
+    {
+        "id": "yellow-loot-box-1063",
+        "kind": "loot",
+        "x": 503.71875,
+        "y": 551.15625,
+        "name": "Yellow Loot Box (Bright Spring Apartments roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the upper section of the roof: take the rooftop ladders near the AC units.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1063.webp"
+    },
+    {
+        "id": "random-event-1093",
+        "kind": "event",
+        "x": 474.8125,
+        "y": 510.8125,
+        "name": "Man with the USA Flag",
+        "type": "Random event",
+        "description": "A man runs down this street with a USA flag. You can take the flag to the top of Mount Kalaga for an easter egg.",
+        "screenshot": "screenshots/gta6-random-event-1093.webp"
+    },
+    {
+        "id": "yellow-loot-box-1064",
+        "kind": "loot",
+        "x": 458.6875,
+        "y": 579.71875,
+        "name": "Yellow Loot Box (Xero Car Wash)",
+        "type": "Yellow Loot Box",
+        "description": "On the right side of the car wash when facing the entrance, on the wall with the electrical boxes.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1064.webp"
+    },
+    {
+        "id": "random-event-1094",
+        "kind": "event",
+        "x": 497.78125,
+        "y": 457.78125,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1094.webp"
+    },
+    {
+        "id": "random-event-1095",
+        "kind": "event",
+        "x": 410.25,
+        "y": 646.75,
+        "name": "Skunk Ape Sighting",
+        "type": "Random event",
+        "description": "The Skunk Ape kills a deer and runs off into the swamp with green smoke coming off it. Follow it and you pass out. Report the sighting to Kirk from your contacts.",
+        "screenshot": "screenshots/gta6-random-event-1095.webp"
+    },
+    {
+        "id": "random-event-1096",
+        "kind": "event",
+        "x": 513.9375,
+        "y": 396.03125,
+        "name": "Self-Driving Car Security System",
+        "type": "Random event",
+        "description": "Steal the car and its anti-theft system takes over: it locks the doors and windows and drives you to the police station. It is not tied to this spot: it can happen with other cars too, such as the Coil Raiden.",
+        "screenshot": "screenshots/gta6-random-event-1096.webp"
+    },
+    {
+        "id": "random-event-1097",
+        "kind": "event",
+        "x": 488.90625,
+        "y": 456.375,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1097.webp"
+    },
+    {
+        "id": "hidden-package-463",
+        "kind": "package",
+        "x": 466.75,
+        "y": 552.46875,
+        "name": "Weed and Purple Drank (apartment below the Kitty Litter Lab)",
+        "type": "Hidden package",
+        "description": "In the apartment below the Kitty Litter Lab on SW 7th Ave. The people inside turn hostile.",
+        "screenshot": "screenshots/gta6-hidden-package-463.webp"
+    },
+    {
+        "id": "random-event-1098",
+        "kind": "event",
+        "x": 558.4375,
+        "y": 424.625,
+        "name": "Thieving Dog",
+        "type": "Random event",
+        "description": "A dog starts barking on the coast: follow it to a stash with a watch, then it follows you for a while.",
+        "screenshot": "screenshots/gta6-random-event-1098.webp"
+    },
+    {
+        "id": "random-event-1099",
+        "kind": "event",
+        "x": 400.34375,
+        "y": 489.90625,
+        "name": "Gator Van",
+        "type": "Random event",
+        "description": "A man in a van brake-checks you. If you hit the back of the van, the doors fly open and reveal an alligator: the driver gets out angry and the gator attacks him.",
+        "screenshot": "screenshots/gta6-random-event-1099.webp"
+    },
+    {
+        "id": "random-event-1100",
+        "kind": "event",
+        "x": 514.15625,
+        "y": 444.875,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1100.webp"
+    },
+    {
+        "id": "random-event-1101",
+        "kind": "event",
+        "x": 578.625,
+        "y": 480.40625,
+        "name": "Tourists on a Pink Golf Cart (ATM)",
+        "type": "Random event",
+        "description": "Three tourists on a pink golf cart ask you for an ATM. Unlike similar events, they really just want an ATM: after asking, the girl driving finds one.",
+        "screenshot": "screenshots/gta6-random-event-1101.webp"
+    },
+    {
+        "id": "yellow-loot-box-1065",
+        "kind": "loot",
+        "x": 497.3125,
+        "y": 454.53125,
+        "name": "Yellow Loot Box (Lot6 billboard)",
+        "type": "Yellow Loot Box",
+        "description": "On the rooftop billboard, reached from the second floor of Lot6 or from a ladder behind the outdoor bar.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1065.webp"
+    },
+    {
+        "id": "yellow-loot-box-1066",
+        "kind": "loot",
+        "x": 402.25,
+        "y": 330.3125,
+        "name": "Yellow Loot Box (highway billboard)",
+        "type": "Yellow Loot Box",
+        "description": "Climb the billboard next to the highway and walk along the railing to the front.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1066.webp"
+    },
+    {
+        "id": "hidden-package-464",
+        "kind": "package",
+        "x": 440.25,
+        "y": 389.4375,
+        "name": "Pills (boat workshop)",
+        "type": "Hidden package",
+        "description": "Pills on the tables next to the boat being stripped in the workshop.",
+        "screenshot": "screenshots/gta6-hidden-package-464.webp"
+    },
+    {
+        "id": "cafe-takeout-122",
+        "kind": "food",
+        "x": 548.8125,
+        "y": 558.9375,
+        "name": "Scoop Daddy",
+        "type": "Cafe Takeout",
+        "description": "An ice cream wagon to buy ice creams. Buffs up your health.",
+        "screenshot": null
+    },
+    {
+        "id": "hidden-package-465",
+        "kind": "package",
+        "x": 513.125,
+        "y": 412.40625,
+        "name": "Weed (garage shelf, side door)",
+        "type": "Hidden package",
+        "description": "Enter the garage through the side door: the weed is on a shelf in the corner on the left.",
+        "screenshot": "screenshots/gta6-hidden-package-465.webp"
+    },
+    {
+        "id": "yellow-loot-box-1067",
+        "kind": "loot",
+        "x": 485.0625,
+        "y": 482.875,
+        "name": "Yellow Loot Box (billboard)",
+        "type": "Yellow Loot Box",
+        "description": "On the billboard walkway.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1067.webp"
+    },
+    {
+        "id": "random-event-1102",
+        "kind": "event",
+        "x": 316.125,
+        "y": 408.28125,
+        "name": "Car Accident Police Check",
+        "type": "Random event",
+        "description": "A car on its roof after another car smashed into it, with a sheriff dealing with it. The trunk contents are random.",
+        "screenshot": "screenshots/gta6-random-event-1102.webp"
+    },
+    {
+        "id": "yellow-loot-box-1068",
+        "kind": "loot",
+        "x": 567.6875,
+        "y": 500.5,
+        "name": "Yellow Loot Box (top of the tower)",
+        "type": "Yellow Loot Box",
+        "description": "At the top of the tower.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1068.webp"
+    },
+    {
+        "id": "hidden-package-466",
+        "kind": "package",
+        "x": 539.96875,
+        "y": 472.03125,
+        "name": "Lockbox (workbench)",
+        "type": "Hidden package",
+        "description": "On the workbench.",
+        "screenshot": "screenshots/gta6-hidden-package-466.webp"
+    },
+    {
+        "id": "yellow-loot-box-1069",
+        "kind": "loot",
+        "x": 358.0625,
+        "y": 617.25,
+        "name": "Yellow Loot Box (roof, by the AC units)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof, next to the AC units.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1069.webp"
+    },
+    {
+        "id": "random-event-1103",
+        "kind": "event",
+        "x": 351.125,
+        "y": 614.25,
+        "name": "Carjacking (woman with a bag)",
+        "type": "Random event",
+        "description": "A woman carrying a stash bag tries to steal your car and get away.",
+        "screenshot": "screenshots/gta6-random-event-1103.webp"
+    },
+    {
+        "id": "hidden-package-467",
+        "kind": "package",
+        "x": 541.1875,
+        "y": 444.34375,
+        "name": "Acid, Pills, Purple Drank and Anabolics (warehouse)",
+        "type": "Hidden package",
+        "description": "On the shelves behind the barred gates in the warehouse.",
+        "screenshot": "screenshots/gta6-hidden-package-467.webp"
+    },
+    {
+        "id": "yellow-loot-box-1070",
+        "kind": "loot",
+        "x": 432.90625,
+        "y": 492.9375,
+        "name": "Yellow Loot Box (warehouse storage room)",
+        "type": "Yellow Loot Box",
+        "description": "In the storage room off the hallway of the warehouse.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1070.webp"
+    },
+    {
+        "id": "yellow-loot-box-1071",
+        "kind": "loot",
+        "x": 508.53125,
+        "y": 415.03125,
+        "name": "Yellow Loot Box (casino roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof, north of the large AC units.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1071.webp"
+    },
+    {
+        "id": "yellow-loot-box-1072",
+        "kind": "loot",
+        "x": 569.03125,
+        "y": 490.40625,
+        "name": "Yellow Loot Box (Ocean Beach parking garage roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof, next to the stunt jump.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1072.webp"
+    },
+    {
+        "id": "yellow-loot-box-1073",
+        "kind": "loot",
+        "x": 313.8125,
+        "y": 427.3125,
+        "name": "Yellow Loot Box (advertising sign)",
+        "type": "Yellow Loot Box",
+        "description": "On the walkway of the advertising sign.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1073.webp"
+    },
+    {
+        "id": "random-event-1104",
+        "kind": "event",
+        "x": 557.1875,
+        "y": 457.46875,
+        "name": "Woman at the Gym",
+        "type": "Random event",
+        "description": "A woman at the gym compliments you, then asks you to watch her squats.",
+        "screenshot": "screenshots/gta6-random-event-1104.webp"
+    },
+    {
+        "id": "yellow-loot-box-1074",
+        "kind": "loot",
+        "x": 485.65625,
+        "y": 533.875,
+        "name": "Yellow Loot Box (ledge by the double doors)",
+        "type": "Yellow Loot Box",
+        "description": "Go up the stairs to the locked double doors and climb the ledge on their left.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1074.webp"
+    },
+    {
+        "id": "yellow-loot-box-1075",
+        "kind": "loot",
+        "x": 554.53125,
+        "y": 504,
+        "name": "Yellow Loot Box (roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1075.webp"
+    },
+    {
+        "id": "yellow-loot-box-1076",
+        "kind": "loot",
+        "x": 475.8125,
+        "y": 561.09375,
+        "name": "Yellow Loot Box (roof phone box, north door)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof, next to the north door.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1076.webp"
+    },
+    {
+        "id": "yellow-loot-box-1077",
+        "kind": "loot",
+        "x": 489.3125,
+        "y": 479.3125,
+        "name": "Yellow Loot Box (north side)",
+        "type": "Yellow Loot Box",
+        "description": "On the north side of the building.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1077.webp"
+    },
+    {
+        "id": "random-event-1105",
+        "kind": "event",
+        "x": 398.4375,
+        "y": 488.28125,
+        "name": "Gasoline Bath",
+        "type": "Random event",
+        "description": "A redneck ranting about the deep state is filling up a bathtub in a pickup truck bed with gasoline. He will spray it at the player if they get too close and will usually drive off and explode as he crashes somehow",
+        "screenshot": "screenshots/gta6-random-event-1105.webp"
+    },
+    {
+        "id": "random-event-1106",
+        "kind": "event",
+        "x": 314.96875,
+        "y": 411.40625,
+        "name": "Woman with a Broken-Down Car",
+        "type": "Random event",
+        "description": "A woman with a damaged car refuses help and gets aggressive. There is a stash in the trunk.",
+        "screenshot": "screenshots/gta6-random-event-1106.webp"
+    },
+    {
+        "id": "random-event-1107",
+        "kind": "event",
+        "x": 375.28125,
+        "y": 519.375,
+        "name": "Man Tied to a Chair",
+        "type": "Random event",
+        "description": "In this warehouse two men are torturing a tied-up plain-clothes police officer. Listen in, or kill them and untie the cop.",
+        "screenshot": "screenshots/gta6-random-event-1107.webp"
+    },
+    {
+        "id": "random-event-1108",
+        "kind": "event",
+        "x": 476.625,
+        "y": 518.28125,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1108.webp"
+    },
+    {
+        "id": "random-event-1109",
+        "kind": "event",
+        "x": 477.96875,
+        "y": 533.0625,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1109.webp"
+    },
+    {
+        "id": "hidden-package-468",
+        "kind": "package",
+        "x": 427.9375,
+        "y": 494,
+        "name": "Cash Box (house)",
+        "type": "Hidden package",
+        "description": "A box with a small amount of cash.",
+        "screenshot": "screenshots/gta6-hidden-package-468.webp"
+    },
+    {
+        "id": "yellow-loot-box-1078",
+        "kind": "loot",
+        "x": 363.8125,
+        "y": 446.28125,
+        "name": "Yellow Loot Box (Emerald River tower)",
+        "type": "Yellow Loot Box",
+        "description": "At the top.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1078.webp"
+    },
+    {
+        "id": "random-event-1110",
+        "kind": "event",
+        "x": 491.65625,
+        "y": 475.625,
+        "name": "Kitty Claps",
+        "type": "Random event",
+        "description": "A woman gets into your car and takes a photo of herself for Snapmatic.",
+        "screenshot": "screenshots/gta6-random-event-1110.webp"
+    },
+    {
+        "id": "yellow-loot-box-1079",
+        "kind": "loot",
+        "x": 556.40625,
+        "y": 508.59375,
+        "name": "Yellow Loot Box (rooftop table)",
+        "type": "Yellow Loot Box",
+        "description": "On a table on the roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1079.webp"
+    },
+    {
+        "id": "random-event-1111",
+        "kind": "event",
+        "x": 458.15625,
+        "y": 589.3125,
+        "name": "Hungry Man in Your Car",
+        "type": "Random event",
+        "description": "A homeless man naps in your car when you come back from the gym.",
+        "screenshot": "screenshots/gta6-random-event-1111.webp"
+    },
+    {
+        "id": "random-event-1112",
+        "kind": "event",
+        "x": 408.03125,
+        "y": 227.3125,
+        "name": "Cool Dog on a Jet Ski",
+        "type": "Random event",
+        "description": "Jump off a boat in this area and swim for a moment until you hear a dog barking. Turn around to find a dog on a jet ski: hop on and he takes you to a dog island.",
+        "screenshot": "screenshots/gta6-random-event-1112.webp"
+    },
+    {
+        "id": "random-event-1113",
+        "kind": "event",
+        "x": 469.53125,
+        "y": 493.15625,
+        "name": "Gator Van",
+        "type": "Random event",
+        "description": "A man in a van brake-checks you. If you hit the back of the van, the doors fly open and reveal an alligator: the driver gets out angry and the gator attacks him.",
+        "screenshot": "screenshots/gta6-random-event-1113.webp"
+    },
+    {
+        "id": "random-event-1114",
+        "kind": "event",
+        "x": 574.21875,
+        "y": 507.09375,
+        "name": "Homeless Woman Car Theft",
+        "type": "Random event",
+        "description": "A junkie asks you to help her steal a car.",
+        "screenshot": "screenshots/gta6-random-event-1114.webp"
+    },
+    {
+        "id": "yellow-loot-box-1080",
+        "kind": "loot",
+        "x": 348.3125,
+        "y": 610.4375,
+        "name": "Yellow Loot Box (big boat by the dock)",
+        "type": "Yellow Loot Box",
+        "description": "On the big boat on the right side of the dock.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1080.webp"
+    },
+    {
+        "id": "hidden-package-469",
+        "kind": "package",
+        "x": 525.0625,
+        "y": 468.15625,
+        "name": "Jewellery (bedroom table)",
+        "type": "Hidden package",
+        "description": "On a table in the bedroom.",
+        "screenshot": "screenshots/gta6-hidden-package-469.webp"
+    },
+    {
+        "id": "yellow-loot-box-1081",
+        "kind": "loot",
+        "x": 523.71875,
+        "y": 476.71875,
+        "name": "Yellow Loot Box (highest roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the highest roof.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1081.webp"
+    },
+    {
+        "id": "random-event-1115",
+        "kind": "event",
+        "x": 568.5,
+        "y": 454.9375,
+        "name": "Give Two Women a Ride",
+        "type": "Random event",
+        "description": "They ask you to drive them to Ocean Drive and cruise there for a while, then on to their next stop.",
+        "screenshot": "screenshots/gta6-random-event-1115.webp"
+    },
+    {
+        "id": "hidden-package-470",
+        "kind": "package",
+        "x": 390.0625,
+        "y": 575.9375,
+        "name": "Weed (ruined building)",
+        "type": "Hidden package",
+        "description": "Four bags of weed on the table in the north-west corner of the ruined building.",
+        "screenshot": "screenshots/gta6-hidden-package-470.webp"
+    },
+    {
+        "id": "hidden-package-471",
+        "kind": "package",
+        "x": 452.5,
+        "y": 683.78125,
+        "name": "Cash Box (Manatee's Rest)",
+        "type": "Hidden package",
+        "description": "In the back of the bar.",
+        "screenshot": "screenshots/gta6-hidden-package-471.webp"
+    },
+    {
+        "id": "random-event-1116",
+        "kind": "event",
+        "x": 560.15625,
+        "y": 494.46875,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1116.webp"
+    },
+    {
+        "id": "cafe-takeout-116",
+        "kind": "food",
+        "x": 509.6875,
+        "y": 451.5,
+        "name": "RON Stop'N'Snack - Bayside",
+        "type": "Cafe Takeout",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "cafe-takeout-117",
+        "kind": "food",
+        "x": 557.71875,
+        "y": 457.28125,
+        "name": "Ajax Gym Poolside Bar",
+        "type": "Cafe Takeout",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "cafe-takeout-118",
+        "kind": "food",
+        "x": 574.125,
+        "y": 514.75,
+        "name": "Romeo Cole Ice Cream",
+        "type": "Cafe Takeout",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "cafe-takeout-119",
+        "kind": "food",
+        "x": 571.90625,
+        "y": 527.625,
+        "name": "Merry Berry",
+        "type": "Cafe Takeout",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "cafe-takeout-120",
+        "kind": "food",
+        "x": 501.3125,
+        "y": 394.71875,
+        "name": "Ice Cream Cafe",
+        "type": "Cafe Takeout",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "cafe-takeout-121",
+        "kind": "food",
+        "x": 395.21875,
+        "y": 419.65625,
+        "name": "Tucker's Citrus Farms Cafe",
+        "type": "Cafe Takeout",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "yellow-loot-box-1082",
+        "kind": "loot",
+        "x": 485.90625,
+        "y": 481.40625,
+        "name": "Yellow Loot Box (Flaming Grill roof)",
+        "type": "Yellow Loot Box",
+        "description": "On the roof, under the left metro track, next to an AC vent.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1082.webp"
+    },
+    {
+        "id": "random-event-1117",
+        "kind": "event",
+        "x": 473.9375,
+        "y": 478,
+        "name": "Dumpster Lawyer",
+        "type": "Random event",
+        "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
+        "screenshot": "screenshots/gta6-random-event-1117.webp"
     }
 ]
