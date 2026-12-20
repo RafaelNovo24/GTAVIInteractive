@@ -107962,5 +107962,235 @@
         "type": "Random event",
         "description": "An attorney asks for pills. If you give him pills, he gives you legal advice.",
         "screenshot": "screenshots/gta6-random-event-1117.webp"
+    },
+    {
+        "id": "vehicle-spawn-414",
+        "kind": "vehicle",
+        "x": 370.78125,
+        "y": 724.46875,
+        "name": "Bottcher Buzzard (military)",
+        "type": "Standout vehicle",
+        "description": "A military helicopter you can steal easily here: low security nearby.",
+        "screenshot": "screenshots/gta6-vehicle-spawn-414.webp"
+    },
+    {
+        "id": "scoop-container-401",
+        "kind": "scoop",
+        "x": 464.40625,
+        "y": 488.96875,
+        "name": "SCOOP Crate (main warehouse)",
+        "type": "Scoop Container",
+        "description": "In the main warehouse: through the front roller door, by the shelves on the right. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-401.webp"
+    },
+    {
+        "id": "scoop-container-416",
+        "kind": "scoop",
+        "x": 470.625,
+        "y": 519.1875,
+        "name": "SCOOP Crate",
+        "type": "Scoop Container",
+        "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-416.webp"
+    },
+    {
+        "id": "scoop-container-402",
+        "kind": "scoop",
+        "x": 439.0625,
+        "y": 487.84375,
+        "name": "SCOOP Crate",
+        "type": "Scoop Container",
+        "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-402.webp"
+    },
+    {
+        "id": "scoop-container-403",
+        "kind": "scoop",
+        "x": 413.5625,
+        "y": 607.15625,
+        "name": "SCOOP Crate (behind the dumpsters)",
+        "type": "Scoop Container",
+        "description": "In the abandoned car park, behind the dumpsters on the far right. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-403.webp"
+    },
+    {
+        "id": "scoop-container-404",
+        "kind": "scoop",
+        "x": 312.96875,
+        "y": 712.53125,
+        "name": "SCOOP Crate (store storeroom)",
+        "type": "Scoop Container",
+        "description": "In the storeroom of the store. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-404.webp"
+    },
+    {
+        "id": "scoop-container-405",
+        "kind": "scoop",
+        "x": 458.125,
+        "y": 583.96875,
+        "name": "SCOOP Crate",
+        "type": "Scoop Container",
+        "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-405.webp"
+    },
+    {
+        "id": "scoop-container-406",
+        "kind": "scoop",
+        "x": 494.625,
+        "y": 470.8125,
+        "name": "SCOOP Crates (2)",
+        "type": "Scoop Container",
+        "description": "Two wooden SCOOP crates next to each other: break them open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-406.webp"
+    },
+    {
+        "id": "scoop-container-407",
+        "kind": "scoop",
+        "x": 545.5625,
+        "y": 511.71875,
+        "name": "SCOOP Crate (National Guard warehouse)",
+        "type": "Scoop Container",
+        "description": "Inside the warehouse, towards the north end. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-407.webp"
+    },
+    {
+        "id": "scoop-container-417",
+        "kind": "scoop",
+        "x": 573.53125,
+        "y": 544.3125,
+        "name": "SCOOP Container (cargo barge)",
+        "type": "Scoop Container",
+        "description": "On the cargo barge, with a bed inside. Open it with the Cut-Off Tool. Can contain money inside.",
+        "screenshot": "screenshots/gta6-scoop-container-417.webp"
+    },
+    {
+        "id": "random-event-1122",
+        "kind": "event",
+        "x": 301.84375,
+        "y": 510.34375,
+        "name": "Alligator in the Pool",
+        "type": "Random event",
+        "description": "An alligator sits in the small pool of this house. Wait a bit and someone tries to take it out.",
+        "screenshot": "screenshots/gta6-random-event-1122.webp"
+    },
+    {
+        "id": "scoop-container-408",
+        "kind": "scoop",
+        "x": 452.125,
+        "y": 498.84375,
+        "name": "SCOOP Crate",
+        "type": "Scoop Container",
+        "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-408.webp"
+    },
+    {
+        "id": "scoop-container-409",
+        "kind": "scoop",
+        "x": 449.28125,
+        "y": 498.5625,
+        "name": "SCOOP Crate (warehouse)",
+        "type": "Scoop Container",
+        "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-409.webp"
+    },
+    {
+        "id": "scoop-container-410",
+        "kind": "scoop",
+        "x": 317.15625,
+        "y": 404.0625,
+        "name": "SCOOP Crate (Lando Corp warehouse)",
+        "type": "Scoop Container",
+        "description": "At the back of the warehouse, to the right of the reception. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-410.webp"
+    },
+    {
+        "id": "random-event-1123",
+        "kind": "event",
+        "x": 475.15625,
+        "y": 549.90625,
+        "name": "Car Bomber",
+        "type": "Random event",
+        "description": "After shopping at the gun store you get a text: \"NICE CAR. ¡DISFRUTALO!\". Step outside and your car blows up.",
+        "screenshot": "screenshots/gta6-random-event-1123.webp"
+    },
+    {
+        "id": "scoop-container-411",
+        "kind": "scoop",
+        "x": 537.15625,
+        "y": 567.6875,
+        "name": "SCOOP Crate (workshop)",
+        "type": "Scoop Container",
+        "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-411.webp"
+    },
+    {
+        "id": "scoop-container-412",
+        "kind": "scoop",
+        "x": 494.03125,
+        "y": 469.875,
+        "name": "SCOOP Crate (north of the building)",
+        "type": "Scoop Container",
+        "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-412.webp"
+    },
+    {
+        "id": "scoop-container-413",
+        "kind": "scoop",
+        "x": 508.90625,
+        "y": 445.4375,
+        "name": "SCOOP Crate",
+        "type": "Scoop Container",
+        "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-413.webp"
+    },
+    {
+        "id": "scoop-container-418",
+        "kind": "scoop",
+        "x": 466.75,
+        "y": 493.96875,
+        "name": "SCOOP Crate (No Parking shutters)",
+        "type": "Scoop Container",
+        "description": "Between the No Parking shutters, behind the truck with the boat. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-418.webp"
+    },
+    {
+        "id": "scoop-container-414",
+        "kind": "scoop",
+        "x": 402.59375,
+        "y": 585.0625,
+        "name": "SCOOP Crate (inside a shipping container)",
+        "type": "Scoop Container",
+        "description": "Inside the shipping container at the far end of the lot. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-414.webp"
+    },
+    {
+        "id": "scoop-container-415",
+        "kind": "scoop",
+        "x": 413.25,
+        "y": 548.53125,
+        "name": "SCOOP Crate (loading bay)",
+        "type": "Scoop Container",
+        "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-415.webp"
+    },
+    {
+        "id": "scoop-container-419",
+        "kind": "scoop",
+        "x": 529.78125,
+        "y": 535.84375,
+        "name": "2x SCOOP Containers",
+        "type": "Scoop Container",
+        "description": "Under the Navitrak containers in the port yard. Open them with the Cut-Off Tool. Workers and security guards will attack you.",
+        "screenshot": "screenshots/gta6-scoop-container-419.webp"
+    },
+    {
+        "id": "scoop-container-420",
+        "kind": "scoop",
+        "x": 460,
+        "y": 510.28125,
+        "name": "SCOOP Crate (blue bins)",
+        "type": "Scoop Container",
+        "description": "Against the white and blue wall, next to the blue bins. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+        "screenshot": "screenshots/gta6-scoop-container-420.webp"
     }
 ]
