@@ -108192,5 +108192,85 @@
         "type": "Scoop Container",
         "description": "Against the white and blue wall, next to the blue bins. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
         "screenshot": "screenshots/gta6-scoop-container-420.webp"
+    },
+    {
+        "id": "landmark-069",
+        "kind": "building",
+        "x": 379.65625,
+        "y": 451.5625,
+        "name": "Nudist Hippie Resort",
+        "type": "Landmark",
+        "description": "Nudist resort in the woods; some guests wear full body paint.",
+        "screenshot": "screenshots/gta6-landmark-069.webp"
+    },
+    {
+        "id": "landmark-070",
+        "kind": "building",
+        "x": 494.625,
+        "y": 502.4375,
+        "name": "University of Vice City",
+        "type": "Landmark",
+        "description": "Campus building of the University of Vice City.",
+        "screenshot": "screenshots/gta6-landmark-070.webp"
+    },
+    {
+        "id": "landmark-071",
+        "kind": "building",
+        "x": 486.84375,
+        "y": 547.625,
+        "name": "Sahara Headquarters",
+        "type": "Landmark",
+        "description": "The Sahara headquarters tower.",
+        "screenshot": "screenshots/gta6-landmark-071.webp"
+    },
+    {
+        "id": "landmark-072",
+        "kind": "building",
+        "x": 410.15625,
+        "y": 261.40625,
+        "name": "The Clubhouse Nudist Camp",
+        "type": "Landmark",
+        "description": "Nudist camp with a meditation area.",
+        "screenshot": "screenshots/gta6-landmark-072.webp"
+    },
+    {
+        "id": "landmark-073",
+        "kind": "building",
+        "x": 286.125,
+        "y": 507.0625,
+        "name": "Capri Country Club",
+        "type": "Landmark",
+        "description": "",
+        "screenshot": "screenshots/gta6-landmark-073.webp"
+    },
+    {
+        "id": "easter-egg-276",
+        "kind": "easteregg",
+        "x": 519.4375,
+        "y": 342.8125,
+        "name": "Cool Dog's Camp",
+        "type": "Easter Egg",
+        "description": "The upside-down boat where Cool Dog lives; you can pick up a pair of glasses here.",
+        "screenshot": "screenshots/gta6-easter-egg-276.webp"
+    },
+    {
+        "id": "landmark-074",
+        "kind": "building",
+        "x": 470.53125,
+        "y": 307.1875,
+        "name": "Lost Haven Cemetery",
+        "type": "Landmark",
+        "description": "The \"M\" has fallen off the entrance arch and sits on the right gate pillar.",
+        "screenshot": "screenshots/gta6-landmark-074.webp"
+    },
+    {
+        "id": "landmark-075",
+        "kind": "building",
+        "x": 558.90625,
+        "y": 480.28125,
+        "name": "Hummingbird Park Baseball Stadium",
+        "type": "Landmark",
+        "description": "",
+        "screenshot": "screenshots/gta6-landmark-075.webp"
     }
 ]
