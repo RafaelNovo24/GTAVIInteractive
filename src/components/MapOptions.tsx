@@ -1,16 +1,10 @@
-import { For, Show } from "solid-js";
-import type { Style } from "../url";
+import { Show } from "solid-js";
 import { useApp } from "../state";
 import { copy } from "../copy";
 import { t } from "../i18n";
 import { MoreMenu } from "./PanelFooter";
 import { L } from "../mine";
 
-const STYLES: { value: Style; label: () => string }[] = [
-  { value: "game", label: () => "Game" },
-  { value: "night", label: () => t("night") },
-  { value: "day", label: () => t("day") },
-];
 
 /**
  * One line under the search: the base map switch, the district chip when one is picked, and two menus.
@@ -26,22 +20,6 @@ export function MapOptions() {
   const hiding = () => Number(app.state.filters.hideFound) + Number(!!app.state.filters.hideUltimate) + Number(!!app.state.filters.onlyFav);
   return (
     <div class="bar">
-      <div class="seg" role="radiogroup" aria-label={t("baseMap")}>
-        <For each={STYLES}>
-          {(s) => (
-            <label>
-              <input
-                type="radio"
-                name="style"
-                value={s.value}
-                checked={app.state.filters.style === s.value}
-                onChange={() => app.setFilters({ style: s.value })}
-              />{" "}
-              {s.label()}
-            </label>
-          )}
-        </For>
-      </div>
       <button class="tool" type="button" popovertarget="options-menu">
         {t("options")}
         <Show when={hiding()}>{(n) => <em>{n()}</em>}</Show>

@@ -1,11 +1,7 @@
 // The map's state lives in the query string so any view can be shared or embedded.
 // README has the parameter table; keep the two in step.
 
-/** game: the in-game map (gtadb.org tiles), the default. night and day: this project's own drawings. */
-export type Style = "game" | "night" | "day";
-const STYLES: Style[] = ["game", "night", "day"];
 export type Filters = {
-  style: Style;
   kinds: Set<string>;
   labels: boolean;
   hideFound: boolean;
@@ -21,7 +17,6 @@ export function readUrl(search: string, knownKinds: Set<string>, defaultKinds: s
   const p = new URLSearchParams(search);
   const view = p.get("view")?.split("/").map(Number);
   const filters: Filters = {
-    style: STYLES.find((s) => s === p.get("style")) ?? "game",
     kinds: p.has("kinds") ? readKinds(p.get("kinds")!, knownKinds, defaultKinds) : new Set(defaultKinds),
     labels: p.get("labels") !== "0",
     hideFound: p.get("hidefound") === "1",
@@ -72,7 +67,6 @@ function writeKinds(kinds: Set<string>, defaults: string[]) {
 /** Only values that differ from the defaults are written, so links stay short. */
 export function writeUrl(f: Filters, defaultKinds: string[], view?: View) {
   const p = new URLSearchParams();
-  if (f.style !== "game") p.set("style", f.style);
   if ([...f.kinds].sort().join(",") !== [...defaultKinds].sort().join(","))
     p.set("kinds", writeKinds(f.kinds, defaultKinds));
   if (!f.labels) p.set("labels", "0");

@@ -16,7 +16,6 @@ import type {
   ExpressionSpecification,
   MapGeoJSONFeature,
   PointLike,
-  RasterTileSource,
   StyleSpecification,
 } from "maplibre-gl";
 import type * as GeoJSON from "geojson";
@@ -509,9 +508,6 @@ export async function createMap(o: MapOptions) {
     })),
   };
   const SEA = "#2f90b0"; // the in-game tiles' open water, for where they end
-  const shown = (on: boolean) => (on ? "visible" : "none") as "visible" | "none";
-  // The base source only ever holds this project's own drawings; the in-game map has its own source.
-  const ownStyle = (style: string) => (style === "game" ? "night" : style);
   const tileUrl = (style: string) => `${new URL("gtatile", BASE).href}/${style}/{z}/{x}/{y}`;
   const attribution = `<a href="${REPO_URL}" target="_blank" rel="noopener">Open GTA 6 Map</a> (<a href="${LICENSE_URL}" target="_blank" rel="noopener">CC BY 4.0</a>)`;
   const hovered = (on: number, off: number): ExpressionSpecification => [
@@ -523,14 +519,6 @@ export async function createMap(o: MapOptions) {
   const style: StyleSpecification = {
     version: 8,
     sources: {
-      base: {
-        type: "raster",
-        tiles: [tileUrl(ownStyle(filters.style))],
-        tileSize: 512,
-        minzoom: 3, // folder level -2 (coords.ts)
-        maxzoom: 10, // folder level 5; MapLibre stretches it past that
-        bounds: [...lngLat(TILES.minX, TILES.maxY), ...lngLat(TILES.maxX, TILES.minY)],
-      },
       // The in-game map, from gtadb.org: 256 px tiles at folder levels -1 to 6.
       game: {
         type: "raster",
@@ -564,11 +552,9 @@ export async function createMap(o: MapOptions) {
       {
         id: "sea",
         type: "background",
-        layout: { visibility: shown(filters.style === "game") },
         paint: { "background-color": SEA },
       },
-      { id: "base", type: "raster", source: "base", layout: { visibility: shown(filters.style !== "game") } },
-      { id: "game", type: "raster", source: "game", layout: { visibility: shown(filters.style === "game") } },
+      { id: "game", type: "raster", source: "game" },
       {
         id: "district-fill",
         type: "fill",
@@ -1209,12 +1195,6 @@ export async function createMap(o: MapOptions) {
     kindIcon,
     itemIcon,
     setFilters(f: Filters) {
-      if (f.style !== filters.style) {
-        if (f.style !== "game") map.getSource<RasterTileSource>("base")!.setTiles([tileUrl(f.style)]);
-        map.setLayoutProperty("base", "visibility", shown(f.style !== "game"));
-        map.setLayoutProperty("game", "visibility", shown(f.style === "game"));
-        map.setLayoutProperty("sea", "visibility", shown(f.style === "game"));
-      }
       filters = f;
       render();
     },

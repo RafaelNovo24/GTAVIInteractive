@@ -45,12 +45,12 @@ browser only. The dot beside the progress bar shows which: teal is the server, g
 
 ## Credit
 
-The default base map (the in-game map, `public/tiles/game`) and the place names (`public/data/labels.json`)
+The base map (the in-game map, `public/tiles/game`) and the place names (`public/data/labels.json`)
 come from [gtadb.org](https://map.gtadb.org) ([repo](https://github.com/rolux/gtadb.org)), CC BY 4.0:
 "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org". The names were converted to this map's units and
 one coarser tile level was added.
 
-The rest of the map data, the Night and Day tiles and the code come from [Open GTA 6 Map](https://github.com/fbritoferreira/gta6).
+The rest of the map data and the code come from [Open GTA 6 Map](https://github.com/fbritoferreira/gta6).
 The data and tiles are CC BY 4.0 (see `LICENSE`): keep this credit if you share them.
 No license is stated for the source code. Icons in `public/icons` are Lucide (ISC).
 GTA material belongs to Rockstar Games and Take-Two Interactive.

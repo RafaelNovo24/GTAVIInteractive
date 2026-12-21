@@ -1,6 +1,6 @@
 :root {
   --gulf: #0f1d30; /* panels, matches the night tiles' water */
-  --gulf-glass: rgba(15, 29, 48, 0.86);
+  --gulf-glass: rgba(15, 29, 48, 0.96); /* nearly solid: the in-game map behind is light and busy */
   --deep: #091321;
   --pink: #ff5fa2; /* deco neon */
   --teal: #3fe0d0; /* pool tile */
