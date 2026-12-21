@@ -1,0 +1,12 @@
+# docker compose up -d --build   then open http://<server>:8686
+services:
+  gta6-map:
+    build: .
+    container_name: gta6-map
+    restart: unless-stopped
+    ports:
+      - "8686:8686"
+    volumes:
+      # Your progress, favourites and markers: ./data/state.json on the server. Back this folder up.
+      - ./data:/data
+    user: "1000:1000"

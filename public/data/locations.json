@@ -23402,10 +23402,7 @@
         "screenshot": "screenshots/gta6-drone-race-020.webp",
         "area": "Vice Beach",
         "region": "vice",
-        "confidence": "community",
-        "source_urls": [
-            "https://getvicekeys.com/guides/gta-6-vice-regal-hotel-drone-par-route"
-        ]
+        "confidence": "community"
     },
     {
         "id": "drone-race-021",

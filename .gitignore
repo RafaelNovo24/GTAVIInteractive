@@ -1,43 +1,5 @@
-# OS
-.DS_Store
-Thumbs.db
-
-# Editors
-.vscode/
-.idea/
-*.swp
-
-# CI site folder
-_site/
-
-# Dependencies and build output
 node_modules/
 dist/
-*.tsbuildinfo
-.vite/
-node_modules
-
-# Playwright
-test-results/
-playwright-report/
-# Tile pipeline working files
-scripts/tiles/cls_z4.npy
-scripts/tiles/source/
-scripts/tiles/out/
-scripts/tiles/.venv/
-scripts/tiles/cls_z5*.npy
-scripts/tiles/roads_z5.geojson
-scripts/tiles/rails_z5.geojson
-scripts/tiles/pcls.npy
-scripts/tiles/poster_fit.npy
-scripts/tiles/poster.png
-scripts/tiles/roads_extra.geojson
-scripts/tiles/surface.geojson
-scripts/tiles/roads_z5_traced.geojson
-scripts/tiles/plabel.npy
-scripts/tiles/prunway.npy
-scripts/tiles/shields_check.png
-offline/
-
-# Translation batches in progress (scripts/l10n.ts)
-l10n-work/
+.DS_Store
+Thumbs.db
+data/

@@ -29,16 +29,9 @@ import { splitChallenge, splitFacts } from "./facts";
 import { dir, t } from "./i18n";
 import { circle } from "./geo";
 import { lngLatToUnits, TILES, tilePath, toLeafletZoom, toMapZoom, unitsToLngLat } from "./coords";
-import {
-  districtAt,
-  missingLocationUrl,
-  realWorldMapUrl,
-  streetViewUrl,
-  realWorldUrl,
-  screenshotUrl,
-  toGame,
-  wrongLocationUrl,
-} from "./report";
+import { districtAt, toGame } from "./geo";
+import { L, MY_CATS, myCat, myName, newId, type MyMarker } from "./mine";
+import { storage } from "./storage";
 
 // Vite doesn't follow MapLibre's own worker lookup, so hand it the bundled file.
 setWorkerUrl(workerUrl);
@@ -51,6 +44,11 @@ export type MapOptions = {
   embed: boolean;
   isFound(id: string): boolean;
   toggleFound(id: string): boolean;
+  isFav(id: string): boolean;
+  toggleFav(id: string): boolean;
+  /** Adds or replaces one of your own markers. */
+  saveMarker(m: MyMarker): void;
+  removeMarker(id: string): void;
   onMove(): void;
   openPanel(): void;
   /** A location's popup opened (its id) or the popup closed (undefined). */
@@ -88,12 +86,8 @@ const mirror = (p: ControlPosition) =>
 const esc = (s: string | null | undefined) =>
   (s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const BASE = location.origin + location.pathname;
-// A pull request's preview (/pr-preview/pr-N/) leaves out the tiles and screenshots to stay small on
-// gh-pages (.github/workflows/pages.yml), and reads the live site's instead.
-const ASSETS = BASE.replace(/pr-preview\/pr-\d+\/.*$/, "");
+const ASSETS = BASE;
 const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const IOS =
-  /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
 // Tiles exist for map units 160..832 (x) and 160..800 (y). Zooms below are Leaflet's (coords.ts converts).
 const PAN_PAD = 0.3; // how far past the tiles the view may go, as a share of their size
@@ -298,6 +292,44 @@ export async function createMap(o: MapOptions) {
       })
     );
   }
+  /** One of your own markers: a round badge with its category's emoji, on a tail. Done ones go grey with a tick. */
+  const mineSprite = (cat: string, done: boolean) =>
+    makeSprite(`mine:${cat}:${done}`, 38, 46, 19, 42, (x) => {
+      const c = myCat(cat);
+      x.save();
+      x.shadowColor = "rgba(0,0,0,.55)";
+      x.shadowBlur = 6;
+      x.shadowOffsetY = 2;
+      x.beginPath();
+      x.moveTo(12, 28);
+      x.lineTo(19, 42);
+      x.lineTo(26, 28);
+      x.closePath();
+      x.arc(19, 18, 14, 0, Math.PI * 2);
+      x.fillStyle = done ? FOUND_FILL : c.colour;
+      x.fill();
+      x.restore();
+      x.beginPath();
+      x.arc(19, 18, 11.5, 0, Math.PI * 2);
+      x.fillStyle = "#0F1D30";
+      x.fill();
+      x.globalAlpha = done ? 0.45 : 1;
+      x.font = '15px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      x.textAlign = "center";
+      x.textBaseline = "middle";
+      x.fillText(c.icon, 19, 19);
+      x.globalAlpha = 1;
+      if (done) {
+        x.strokeStyle = "#3FE0D0";
+        x.lineWidth = 3;
+        x.lineCap = "round";
+        x.beginPath();
+        x.moveTo(13, 18);
+        x.lineTo(17.5, 23);
+        x.lineTo(26, 13);
+        x.stroke();
+      }
+    });
   const badgeUrl = (kind: string) => badge(kind, 12, false, false).toDataURL();
   const itemIcon = (it: Item) => (it.pin && PINS[it.pin] ? `icons/pins/${it.pin}.webp` : badgeUrl(it.kind));
   const kindIcon = (kind: string) => {
@@ -311,7 +343,22 @@ export async function createMap(o: MapOptions) {
     filters.kinds.has(it.kind) &&
     inDistrict(it, filters) &&
     inEdition(it, filters) &&
+    !(filters.onlyFav && !o.isFav(it.id)) &&
     !(filters.hideFound && o.isFound(it.id));
+
+  // Your own markers, and the categories of them switched off.
+  let mine: MyMarker[] = [];
+  let hiddenMine = new Set<string>();
+  const mineData = (): GeoJSON.FeatureCollection<GeoJSON.Point> => ({
+    type: "FeatureCollection",
+    features: mine
+      .filter((m) => !hiddenMine.has(myCat(m.cat).key) && !(filters.hideFound && m.done))
+      .map((m) => ({
+        type: "Feature",
+        geometry: { type: "Point", coordinates: lngLat(m.x, m.y) },
+        properties: { id: m.id, cat: myCat(m.cat).key, done: m.done ? "true" : "false" },
+      })),
+  });
 
   /** A cluster bubble: dark disc, ring of its top categories, count in the middle. */
   function clusterSprite(count: number, slices: [string, number][]): Sprite {
@@ -438,6 +485,7 @@ export async function createMap(o: MapOptions) {
       districts: { type: "geojson", data: districtData, promoteId: "name" },
       areas: { type: "geojson", data: areaData() },
       guide: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+      mine: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
       pins: {
         type: "geojson",
         data: pinData(),
@@ -497,6 +545,19 @@ export async function createMap(o: MapOptions) {
           "icon-image": ["step", ["zoom"], sized("10"), toMapZoom(PIN_GROWS_AT), sized("12")],
           "icon-anchor": "bottom",
           "icon-offset": ["step", ["zoom"], tailGap(7), toMapZoom(PIN_GROWS_AT), tailGap(8)],
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
+        },
+      },
+      // Your own markers: above the map's pins, never clustered.
+      {
+        id: "mine",
+        type: "symbol",
+        source: "mine",
+        layout: {
+          "icon-image": ["concat", "mine|", ["get", "cat"], "|", ["get", "done"]],
+          "icon-anchor": "bottom",
+          "icon-offset": [0, 4],
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
         },
@@ -591,6 +652,7 @@ export async function createMap(o: MapOptions) {
     } else if (type === "pin") s = pinSprite(a, Number(b), c === "true");
     else if (type === "badge") s = badge(a, Number(b), c === "true");
     else if (type === "step") s = stepSprite(Number(a), b as keyof typeof STEP_FILL);
+    else if (type === "mine") s = mineSprite(a, b === "true");
     else return;
     map.addImage(id, s.getContext("2d")!.getImageData(0, 0, s.width, s.height), {
       pixelRatio: devicePixelRatio || 1,
@@ -613,6 +675,23 @@ export async function createMap(o: MapOptions) {
     esc(t("filters"));
   filtersBtn.onclick = () => o.openPanel();
   control(filtersBtn, "top-left");
+  // Adding a marker of your own: this button, then a click on the map. Right-click does it in one go.
+  let placing = false;
+  const addBtn = document.createElement("button");
+  addBtn.className = "ctl ctl-add";
+  addBtn.type = "button";
+  addBtn.textContent = `+ ${L.addMarker}`;
+  const setPlacing = (on: boolean) => {
+    placing = on;
+    addBtn.setAttribute("aria-pressed", String(on));
+    addBtn.textContent = on ? L.addMarkerHint : `+ ${L.addMarker}`;
+    map.getCanvas().style.cursor = on ? "crosshair" : "";
+  };
+  addBtn.onclick = () => setPlacing(!placing);
+  if (!o.embed) control(addBtn, "top-right");
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && placing) setPlacing(false);
+  });
   map.addControl(new AttributionControl({ compact: false }), mirror("bottom-right"));
   map.addControl(new NavigationControl({ showCompass: false }), mirror("bottom-right"));
 
@@ -642,11 +721,18 @@ export async function createMap(o: MapOptions) {
       if (dx || dy) map.panBy([dx, dy] as PointLike, { duration: REDUCED_MOTION ? 0 : 250 });
     });
 
-  function openPopup(where: XY, content: HTMLElement, opts: { minWidth: number; offset: number; ring: boolean }) {
+  function openPopup(where: XY, content: HTMLElement, opts: { minWidth: number; offset: number; ring: boolean; sticky?: boolean }) {
     current?.remove();
     tip.remove();
     content.style.minWidth = `${opts.minWidth}px`;
-    const p = new Popup({ maxWidth: "320px", anchor: "bottom", offset: opts.offset, focusAfterOpen: false })
+    // sticky: a click on the map leaves it open, so a stray click does not throw away what was typed.
+    const p = new Popup({
+      maxWidth: "320px",
+      anchor: "bottom",
+      offset: opts.offset,
+      focusAfterOpen: false,
+      closeOnClick: !opts.sticky,
+    })
       .setLngLat(where)
       .setDOMContent(content)
       .addTo(map);
@@ -690,6 +776,92 @@ export async function createMap(o: MapOptions) {
     );
   }
 
+  // --- Your own markers ----------------------------------------------------------------------
+  const gameXY = (x: number, y: number) => {
+    const { gx, gy } = toGame(x, y);
+    return `X ${gx.toLocaleString("en")}  Y ${gy.toLocaleString("en")}`;
+  };
+  /** The form for a new marker at a spot, or for changing one. */
+  function openMineForm(at: { x: number; y: number }, editing?: MyMarker) {
+    const el = document.createElement("form");
+    el.className = "pop mine-form";
+    const cat = editing?.cat ?? storage.get("lastCat", "waypoint");
+    el.innerHTML = `
+      <div class="pop-body">
+        <h3>${esc(editing ? L.editMarker : L.newMarker)}</h3>
+        <label>${esc(L.category)}<select name="cat">${MY_CATS.map((c) => `<option value="${c.key}"${c.key === cat ? " selected" : ""}>${c.icon} ${esc(c.name)}</option>`).join("")}</select></label>
+        <label>${esc(L.name)}<input name="name" maxlength="120" autocomplete="off" value="${esc(editing?.name)}"></label>
+        <label>${esc(L.note)}<textarea name="note" rows="3" maxlength="4000">${esc(editing?.note)}</textarea></label>
+        <p class="muted">${esc(gameXY(at.x, at.y))}</p>
+      </div>
+      <div class="pop-tray"><div class="pop-actions">
+        <button type="submit" class="btn found-btn">${esc(L.save)}</button>
+        <button type="button" class="btn" data-cancel>${esc(L.cancel)}</button>
+      </div></div>`;
+    const p = openPopup(lngLat(at.x, at.y), el, { minWidth: 280, offset: 14, ring: false, sticky: true });
+    el.querySelector<HTMLButtonElement>("[data-cancel]")!.onclick = () => {
+      p.remove();
+      if (editing) openMine(editing);
+    };
+    el.onsubmit = (e) => {
+      e.preventDefault();
+      const f = new FormData(el);
+      const m: MyMarker = {
+        id: editing?.id ?? newId(),
+        x: at.x,
+        y: at.y,
+        cat: String(f.get("cat")),
+        name: String(f.get("name")).trim(),
+        note: String(f.get("note")).trim(),
+        done: editing?.done ?? false,
+        ts: editing?.ts ?? Date.now(),
+      };
+      storage.set("lastCat", m.cat);
+      hiddenMine.delete(m.cat);
+      o.saveMarker(m);
+      p.remove();
+      openMine(m);
+    };
+    el.querySelector<HTMLInputElement>("[name=name]")!.focus({ preventScroll: true });
+  }
+  /** The card of one of your markers: what it is, your note, and done, edit, delete. */
+  function openMine(m: MyMarker) {
+    const c = myCat(m.cat);
+    const district = districtAt(m.x, m.y, districts);
+    const el = document.createElement("div");
+    el.className = "pop mine-pop";
+    el.innerHTML = `
+      <div class="pop-body">
+        <div class="pop-kind"><span class="mine-dot" style="background:${c.colour}">${c.icon}</span><bdi>${esc(c.name)}</bdi>${district ? `<bdi class="pop-where">${esc(district)}</bdi>` : ""}</div>
+        <h3><bdi>${esc(myName(m))}</bdi></h3>
+        ${m.note ? `<p class="mine-note" dir="auto">${esc(m.note)}</p>` : ""}
+        <p class="muted">${esc(gameXY(m.x, m.y))}</p>
+      </div>
+      <div class="pop-tray"><div class="pop-actions">
+        <button type="button" class="btn found-btn" data-done></button>
+        <button type="button" class="btn" data-edit>${esc(L.edit)}</button>
+        <button type="button" class="btn" data-del>${esc(L.remove)}</button>
+      </div></div>`;
+    const p = openPopup(lngLat(m.x, m.y), el, { minWidth: 260, offset: 40, ring: false });
+    const db = el.querySelector<HTMLButtonElement>("[data-done]")!;
+    const paint = () => {
+      db.setAttribute("aria-pressed", String(m.done));
+      db.textContent = m.done ? L.done : L.markDone;
+    };
+    paint();
+    db.onclick = () => {
+      m = { ...m, done: !m.done };
+      o.saveMarker(m);
+      paint();
+    };
+    el.querySelector<HTMLButtonElement>("[data-edit]")!.onclick = () => openMineForm(m, m);
+    el.querySelector<HTMLButtonElement>("[data-del]")!.onclick = () => {
+      if (!confirm(L.removeAsk)) return;
+      o.removeMarker(m.id);
+      p.remove();
+    };
+  }
+
   function popup(it: Item) {
     const c = catBy[it.kind];
     const el = document.createElement("div");
@@ -702,7 +874,6 @@ export async function createMap(o: MapOptions) {
         ${it.label !== it.name ? `<p class="pop-orig" lang="en" dir="ltr">${esc(it.name)}</p>` : ""}
         ${it.edition === "ultimate" ? `<p class="pop-edition">${esc(t("ultimateOnly"))}</p>` : ""}
         ${describe(it)}
-        ${it.real_life ? `<p><span class="muted">${esc(t("realLife"))}</span> <a href="${esc(realWorldMapUrl(it.real_life, it.real_life_lat, it.real_life_lng))}" target="_blank" rel="noopener"><bdi>${esc(it.real_life)}</bdi></a>${it.real_life_street_view_pano ? ` (<a href="${esc(streetViewUrl(it.real_life_street_view_pano))}" target="_blank" rel="noopener">${esc(t("streetView"))}</a>)` : ""}</p>` : ""}
         ${it.service ? `<p><span class="muted">${esc(t("service"))}</span> <bdi>${esc(it.service)}</bdi></p>` : ""}
       </div>
       <div class="pop-tray">
@@ -710,14 +881,11 @@ export async function createMap(o: MapOptions) {
           ${c.pinnable ? '<button type="button" class="btn found-btn"></button>' : ""}
           ${c.pinnable ? `<button type="button" class="btn" data-next>${esc(t("nextNearby"))}</button>` : ""}
           ${o.inGuide(it.id) ? `<button type="button" class="btn" data-guide-next>${esc(t("nextStep"))}</button>` : ""}
+          <button type="button" class="btn pop-more fav-btn" data-fav></button>
           <button type="button" class="btn pop-more" popovertarget="pop-menu" aria-label="${esc(t("more"))}"><span aria-hidden="true">⋯</span></button>
         </div>
         <div class="menu pop-menu" id="pop-menu" popover>
           <button type="button" class="item" data-copy>${esc(t("copyLink"))}</button>
-          <a class="item" href="${esc(screenshotUrl(it))}" target="_blank" rel="noopener">${esc(t(it.screenshot ? "replaceScreenshot" : "addScreenshot"))}</a>
-          ${c.group === "Places" ? `<a class="item" href="${esc(realWorldUrl(it))}" target="_blank" rel="noopener">${esc(t(it.real_life ? "wrongRealWorld" : "suggestRealWorld"))}</a>` : ""}
-          <hr>
-          <a class="item pop-report" href="${esc(wrongLocationUrl(it))}" target="_blank" rel="noopener">${esc(t("reportProblem"))}</a>
         </div>
       </div>`;
     const fb = el.querySelector<HTMLButtonElement>(".found-btn");
@@ -725,6 +893,15 @@ export async function createMap(o: MapOptions) {
       paintFound(fb, o.isFound(it.id));
       fb.onclick = () => paintFound(fb, o.toggleFound(it.id));
     }
+    const fav = el.querySelector<HTMLButtonElement>("[data-fav]")!;
+    const paintFav = (on: boolean) => {
+      fav.setAttribute("aria-pressed", String(on));
+      fav.title = on ? L.favorited : L.favorite;
+      fav.setAttribute("aria-label", fav.title);
+      fav.textContent = on ? "★" : "☆";
+    };
+    paintFav(o.isFav(it.id));
+    fav.onclick = () => paintFav(o.toggleFav(it.id));
     const next = el.querySelector<HTMLButtonElement>("[data-next]");
     if (next)
       next.onclick = () => {
@@ -747,7 +924,7 @@ export async function createMap(o: MapOptions) {
         [p.x - 3, p.y - 3],
         [p.x + 3, p.y + 3],
       ],
-      { layers: ["guide-steps", "pins", "clusters", ...(filters.labels ? ["district-line", "district-fill"] : [])] },
+      { layers: ["guide-steps", "mine", "pins", "clusters", ...(filters.labels ? ["district-line", "district-fill"] : [])] },
     )[0];
   let hoverDistrict: string | undefined;
   const setHoverDistrict = (name?: string) => {
@@ -775,10 +952,18 @@ export async function createMap(o: MapOptions) {
     coords.textContent = `X ${fmt(gx)}   Y ${fmt(gy)}   ${t("coordsHint")}`;
     const f = hit(e.point),
       layer = f?.layer.id;
-    map.getCanvas().style.cursor = o.picking() === "point" ? "crosshair" : f ? "pointer" : "";
+    map.getCanvas().style.cursor = placing || o.picking() === "point" ? "crosshair" : f ? "pointer" : "";
     setHoverDistrict(layer?.startsWith("district") ? String(f!.properties.name) : undefined);
     if (layer === "guide-steps") tip.remove();
-    else if (layer === "pins") {
+    else if (layer === "mine") {
+      const m = mine.find((x) => x.id === f!.properties.id);
+      if (m)
+        tip
+          .setOffset(44)
+          .setLngLat(lngLat(m.x, m.y))
+          .setHTML(`<bdi>${esc(myName(m))}</bdi>`)
+          .addTo(map);
+    } else if (layer === "pins") {
       const it = byId.get(String(f!.properties.id))!;
       tip
         .setOffset(28)
@@ -825,6 +1010,10 @@ export async function createMap(o: MapOptions) {
 
   map.on("click", (e) => {
     if ((e.originalEvent.target as Element).closest(".maplibregl-marker")) return; // district names handle themselves
+    if (placing) {
+      setPlacing(false);
+      return openMineForm(lngLatToUnits(e.lngLat));
+    }
     const picking = o.picking();
     if (picking === "point") {
       const { x, y } = lngLatToUnits(e.lngLat);
@@ -835,50 +1024,22 @@ export async function createMap(o: MapOptions) {
     if (picking === "pin" && f?.layer.id === "pins") return o.onPickPin(String(f.properties.id));
     if (!f) return;
     if (f.layer.id === "guide-steps") openStep(f.properties);
+    else if (f.layer.id === "mine") {
+      const m = mine.find((x) => x.id === f.properties.id);
+      if (m) openMine(m);
+    }
     else if (f.layer.id === "pins") openItem(byId.get(String(f.properties.id))!);
     else if (f.layer.id === "clusters") void zoomToCluster(f);
     else o.onDistrict(String(f.properties.name));
   });
 
-  // Right-click anywhere: offer to report what's missing there. Android turns a long press into a
-  // contextmenu itself; iOS Safari doesn't, so a long press is timed by hand there.
-  const reportMissing = (where: LngLat) => {
-    const { x, y } = lngLatToUnits(where);
-    const district = districtAt(x, y, districts);
-    const { gx, gy } = toGame(x, y);
-    const el = document.createElement("div");
-    el.className = "pop";
-    el.innerHTML = `
-      <div class="pop-body">
-        <div class="pop-kind">${district ? esc(district) : "Leonida"}</div>
-        <h3>${esc(t("missingHere"))}</h3>
-        <p class="muted">X ${fmt(gx)}, Y ${fmt(gy)}</p>
-        <div class="pop-actions">
-          <a class="btn primary" href="${esc(missingLocationUrl(x, y, district))}" target="_blank" rel="noopener">${esc(t("reportMissing"))}</a>
-        </div>
-      </div>`;
-    openPopup([where.lng, where.lat], el, { minWidth: 240, offset: 0, ring: false });
-  };
+  // Right-click (a long press on a touch screen) drops a marker of your own there.
   map.on("contextmenu", (e) => {
+    if (o.embed || o.picking()) return;
     e.preventDefault();
-    reportMissing(e.lngLat);
+    setPlacing(false);
+    openMineForm(lngLatToUnits(e.lngLat));
   });
-  if (IOS) {
-    let timer: ReturnType<typeof setTimeout> | undefined, start: { x: number; y: number } | undefined;
-    const cancel = () => clearTimeout(timer);
-    map.on("touchstart", (e) => {
-      cancel();
-      if (e.originalEvent.touches.length !== 1) return;
-      start = e.point;
-      const where = e.lngLat;
-      timer = setTimeout(() => reportMissing(where), 500);
-    });
-    map.on("touchmove", (e) => {
-      if (!start || Math.hypot(e.point.x - start.x, e.point.y - start.y) > 10) cancel();
-    });
-    map.on("touchend", cancel);
-    map.on("touchcancel", cancel);
-  }
 
   // --- Districts -----------------------------------------------------------------------------
   // Approximate outlines (scripts/build-districts.ts) are GPU layers; names stay HTML so they keep
@@ -903,6 +1064,7 @@ export async function createMap(o: MapOptions) {
   function render() {
     void map.getSource<GeoJSONSource>("pins")!.setData(pinData());
     void map.getSource<GeoJSONSource>("areas")!.setData(areaData());
+    void map.getSource<GeoJSONSource>("mine")!.setData(mineData());
     const show = filters.labels ? "visible" : "none";
     map.setLayoutProperty("district-fill", "visibility", show);
     map.setLayoutProperty("district-line", "visibility", show);
@@ -965,12 +1127,33 @@ export async function createMap(o: MapOptions) {
       filters = f;
       render();
     },
+    /** Your markers changed, or which of their categories show. */
+    setMarkers(list: MyMarker[], hidden: string[]) {
+      mine = list;
+      hiddenMine = new Set(hidden);
+      void map.getSource<GeoJSONSource>("mine")!.setData(mineData());
+    },
+    /** Zooms to one of your markers and opens its card. */
+    focusMarker(id: string) {
+      const m = mine.find((x) => x.id === id);
+      if (!m) return;
+      if (hiddenMine.delete(myCat(m.cat).key)) void map.getSource<GeoJSONSource>("mine")!.setData(mineData());
+      map.jumpTo({ center: lngLat(m.x, m.y), zoom: Math.max(map.getZoom(), toMapZoom(4)) });
+      openMine(m);
+    },
+    /** Starts adding a marker: the next click on the map places it. */
+    startPlacing: () => setPlacing(true),
     /** Call after the found set changes: repaints pins and re-applies "hide found". */
     foundChanged() {
       render();
       // Found can change from outside the popup too (the F key, the ⌘K box): keep its button in step.
       const fb = current?.getElement()?.querySelector<HTMLButtonElement>(".found-btn");
       if (fb && openId) paintFound(fb, o.isFound(openId));
+      const fv = current?.getElement()?.querySelector<HTMLButtonElement>("[data-fav]");
+      if (fv && openId) {
+        fv.setAttribute("aria-pressed", String(o.isFav(openId)));
+        fv.textContent = o.isFav(openId) ? "★" : "☆";
+      }
     },
     /**
      * For collecting on the go: opens the closest location of the same category not yet found, within the
@@ -1015,6 +1198,7 @@ export async function createMap(o: MapOptions) {
           f.kinds.has(it.kind) &&
           inDistrict(it, f) &&
           inEdition(it, f) &&
+          !(f.onlyFav && !o.isFav(it.id)) &&
           !(f.hideFound && o.isFound(it.id)) &&
           it.x >= nw.x &&
           it.x <= se.x &&

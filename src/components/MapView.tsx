@@ -17,6 +17,10 @@ export function MapView() {
       embed: app.init.embed,
       isFound: app.isFound,
       toggleFound: (id) => app.toggleFound(id),
+      isFav: app.isFav,
+      toggleFav: (id) => app.toggleFav(id),
+      saveMarker: (m) => app.saveMarker(m),
+      removeMarker: (id) => app.removeMarker(id),
       onMove: app.moved,
       openPanel: () => app.setPanelOpen(true),
       onOpen: (id) => app.setOpenId(id),
@@ -43,8 +47,12 @@ export function MapView() {
     ({ map, filters }) => map?.setFilters(filters),
   );
   createEffect(
-    () => ({ map: app.map(), found: app.state.found }),
+    () => ({ map: app.map(), found: app.state.found, favorites: app.state.favorites }),
     ({ map }) => map?.foundChanged(),
+  );
+  createEffect(
+    () => ({ map: app.map(), markers: app.state.markers, hidden: app.state.hiddenMine }),
+    ({ map, markers, hidden }) => map?.setMarkers([...markers], [...hidden]),
   );
   createEffect(
     () => ({ map: app.map(), marks: app.guideMarks() }),

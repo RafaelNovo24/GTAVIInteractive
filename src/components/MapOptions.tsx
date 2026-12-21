@@ -4,6 +4,7 @@ import { useApp } from "../state";
 import { copy } from "../copy";
 import { t } from "../i18n";
 import { MoreMenu } from "./PanelFooter";
+import { L } from "../mine";
 
 const STYLES: { value: Style; label: () => string }[] = [
   { value: "night", label: () => t("night") },
@@ -21,7 +22,7 @@ export function MapOptions() {
     const p = app.districtProgress(name);
     return t("districtProgress", { got: p.got, total: p.total });
   };
-  const hiding = () => Number(app.state.filters.hideFound) + Number(!!app.state.filters.hideUltimate);
+  const hiding = () => Number(app.state.filters.hideFound) + Number(!!app.state.filters.hideUltimate) + Number(!!app.state.filters.onlyFav);
   return (
     <div class="bar">
       <div class="seg" role="radiogroup" aria-label={t("baseMap")}>
@@ -71,6 +72,12 @@ export function MapOptions() {
           name="hidefound"
           checked={app.state.filters.hideFound}
           onChange={(hideFound) => app.setFilters({ hideFound })}
+        />
+        <Check
+          label={L.onlyFavorites}
+          name="onlyfav"
+          checked={!!app.state.filters.onlyFav}
+          onChange={(onlyFav) => app.setFilters({ onlyFav })}
         />
         <Check
           label={t("completionChecklist")}

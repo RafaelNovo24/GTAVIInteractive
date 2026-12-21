@@ -2,16 +2,7 @@ import { createEffect, createSignal, For, Show } from "solid-js";
 import type { Step } from "../guide.ts";
 import { useApp } from "../state";
 import { GuideEditor } from "./GuideEditor";
-import { lang, t } from "../i18n";
-import { PREFIX } from "../pagePrefix.ts";
-
-/** Whether the gallery lists any guide: guides/index.json, fetched once per page load however often the tab mounts. */
-let galleryCheck: Promise<boolean> | undefined;
-const hasGallery = () =>
-  (galleryCheck ??= fetch("guides/index.json")
-    .then((r) => (r.ok ? r.json() : []))
-    .then((list: unknown) => Array.isArray(list) && list.length > 0)
-    .catch(() => false));
+import { t } from "../i18n";
 
 const MARK = { done: "✓", current: "▶", todo: "", removed: "" };
 
@@ -19,8 +10,6 @@ const MARK = { done: "✓", current: "▶", todo: "", removed: "" };
 export function GuidePanel() {
   const app = useApp();
   const guides = app.guides;
-  const [gallery, setGallery] = createSignal(false);
-  void hasGallery().then(setGallery);
   // Copy and edit would replace a draft that has something in it, so it asks first.
   const [asking, setAsking] = createSignal(false);
   const hasDraft = () => !!guides.draft()?.title || !!guides.draft()?.steps.length;
@@ -132,11 +121,6 @@ export function GuidePanel() {
               )}
             </For>
           </ol>
-        </Show>
-        <Show when={gallery()}>
-          <a class="guide-gallery" href={`${PREFIX[lang]}guides/`}>
-            {t("guideGallery")}
-          </a>
         </Show>
         <button type="button" class="btn guide-new" onClick={() => guides.startNew()}>
           {t(guides.draft() ? "guideEdit" : "guideNew")}

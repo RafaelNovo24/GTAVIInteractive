@@ -9,6 +9,8 @@ export type Filters = {
   hideFound: boolean;
   /** Hide what only the Ultimate Edition has, for players on the standard game. */
   hideUltimate?: boolean;
+  /** Show only the locations you favourited. */
+  onlyFav?: boolean;
   district?: string;
 };
 export type View = { zoom: number; x: number; y: number };
@@ -22,6 +24,7 @@ export function readUrl(search: string, knownKinds: Set<string>, defaultKinds: s
     labels: p.get("labels") !== "0",
     hideFound: p.get("hidefound") === "1",
     ...(p.get("edition") === "standard" && { hideUltimate: true }),
+    ...(p.get("fav") === "1" && { onlyFav: true }),
     district: p.get("district") ?? undefined,
   };
   return {
@@ -73,6 +76,7 @@ export function writeUrl(f: Filters, defaultKinds: string[], view?: View) {
   if (!f.labels) p.set("labels", "0");
   if (f.hideFound) p.set("hidefound", "1");
   if (f.hideUltimate) p.set("edition", "standard");
+  if (f.onlyFav) p.set("fav", "1");
   if (f.district) p.set("district", f.district);
   if (view) p.set("view", `${view.zoom}/${view.x.toFixed(1)}/${view.y.toFixed(1)}`);
   return p;

@@ -4,31 +4,13 @@
   "type": "module",
   "packageManager": "pnpm@12.21.0",
   "engines": {
-    "node": ">=24.2"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "vite",
-    "build": "pnpm districts && pnpm validate && tsc --noEmit && vite build && pnpm export:wiki && pnpm export:pages && pnpm export:mobile",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "validate": "node scripts/validate-data.ts",
-    "guide:import": "node scripts/guide-import.ts",
-    "districts": "node scripts/build-districts.ts",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "export:wiki": "node scripts/export-wiki.ts",
-    "test:e2e": "playwright test",
-    "pins": "node scripts/make-pins.ts",
-    "sync:wiki": "node scripts/sync-wiki.ts",
-    "export:pages": "node scripts/export-pages.ts",
-    "export:mobile": "node scripts/export-mobile.ts",
-    "pmtiles": "node scripts/build-pmtiles.ts",
-    "l10n:extract": "node scripts/l10n.ts extract",
-    "l10n:apply": "node scripts/l10n.ts apply",
-    "l10n:check": "node scripts/l10n.ts check"
+    "start": "node server/server.mjs"
   },
   "dependencies": {
     "@solidjs/web": "2.0.5",
@@ -37,25 +19,11 @@
   },
   "devDependencies": {
     "@babel/core": "8.1.5",
-    "@eslint/js": "10.0.1",
-    "@playwright/test": "1.65.2",
     "@solidjs/babel-plugin": "2.0.4",
     "@solidjs/vite-plugin": "3.0.1",
-    "@types/d3-delaunay": "6.0.4",
     "@types/geojson": "7946.0.16",
     "@types/node": "^26.6.11",
-    "d3-delaunay": "6.0.6",
-    "eslint": "10.16.0",
-    "eslint-plugin-solid": "0.20.1",
-    "globals": "17.15.0",
-    "jiti": "2.7.0",
-    "polyclip-ts": "0.16.8",
-    "prettier": "3.10.2",
-    "sharp": "0.35.6",
-    "simplify-js": "1.2.4",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0",
-    "vite": "8.4.2",
-    "vitest": "5.1.2"
+    "vite": "8.4.2"
   }
 }

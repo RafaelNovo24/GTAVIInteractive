@@ -1682,3 +1682,193 @@ dialog.keys {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Personal features: overall progress, favourites, your own markers ----------------------- */
+.overall {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--haze);
+}
+.overall-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.overall-line b {
+  color: var(--bone);
+}
+.overall-pct {
+  margin-inline-start: auto;
+  color: var(--teal);
+  font-weight: 600;
+}
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--haze);
+}
+.sync-dot.sync-server {
+  background: var(--teal);
+}
+.sync-dot.sync-offline {
+  background: #f5b93a;
+}
+.mine {
+  padding: 12px 4px 4px;
+}
+.mine-add {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.mine-hint {
+  margin: 6px 6px 10px;
+  color: var(--haze);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.mine-h {
+  display: flex;
+  justify-content: space-between;
+  margin: 18px 8px 6px;
+  font-size: 15px;
+  font-weight: 650;
+  font-stretch: var(--wide);
+  color: var(--sand);
+}
+.mine-h .count {
+  color: var(--haze);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.mine-dot {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+  box-shadow: inset 0 0 0 2.5px rgba(9, 19, 33, 0.55);
+}
+.pop-kind .mine-dot {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+.mine-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.mine-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.mine-list button:hover {
+  background: rgba(245, 239, 230, 0.05);
+}
+.mine-list button.done b {
+  color: var(--haze);
+  text-decoration: line-through;
+}
+.mine-list img {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  object-fit: contain;
+}
+.mine-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.mine-text b {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mine-text small {
+  color: var(--haze);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mine-tick {
+  color: var(--teal);
+  font-weight: 700;
+}
+.mine-backup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 6px;
+}
+.btn.danger {
+  color: #ff8f8f;
+}
+.btn.danger:hover {
+  border-color: #ff8f8f;
+}
+.mine-form label {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  color: var(--haze);
+  font-size: 12px;
+}
+.mine-form input,
+.mine-form select,
+.mine-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--deep);
+  color: var(--bone);
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+.mine-form input:focus,
+.mine-form select:focus,
+.mine-form textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+.pop .mine-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pop-tray .pop-actions .fav-btn {
+  color: var(--sand);
+  font-size: 19px;
+}
+.pop-tray .pop-actions .fav-btn[aria-pressed="true"] {
+  border-color: var(--sand);
+  background: rgba(242, 215, 166, 0.14);
+}
+.ctl-add[aria-pressed="true"] {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.mine-pop .pop-kind {
+  padding-inline-end: 30px; /* clear of the close button */
+}

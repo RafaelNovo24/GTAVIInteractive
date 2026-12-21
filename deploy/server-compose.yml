@@ -1,0 +1,19 @@
+# The GTA 6 map as it runs on the home server (~/gta6-map/docker-compose.yml, put there by deploy.sh):
+# serves ./dist and keeps the save in ./data/state.json.  Restart: sudo docker restart gta6-map
+services:
+  gta6-map:
+    image: node:24-alpine
+    container_name: gta6-map
+    restart: unless-stopped
+    user: "1000:1000"
+    working_dir: /app
+    environment:
+      PORT: "8686"
+      DATA_DIR: /data
+    ports:
+      - "8686:8686"
+    volumes:
+      - ./dist:/app/dist:ro
+      - ./server:/app/server:ro
+      - ./data:/data
+    command: ["node", "server/server.mjs"]

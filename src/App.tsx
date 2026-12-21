@@ -1,5 +1,6 @@
 import { createEffect, untrack } from "solid-js";
 import type { Data } from "./data";
+import type { Remote } from "./sync";
 import { AppContext, createAppState, GUIDES_TAB } from "./state";
 import { MapView } from "./components/MapView";
 import { Panel } from "./components/Panel";
@@ -7,8 +8,8 @@ import { EmbedDialog } from "./components/EmbedDialog";
 import { ProgressDialog } from "./components/ProgressDialog";
 import { Shortcuts } from "./components/Shortcuts";
 
-export function App(props: { data: Data }) {
-  const app = createAppState(untrack(() => props.data)); // loaded once before render; never changes
+export function App(props: { data: Data; remote: Remote }) {
+  const app = createAppState(untrack(() => props.data), untrack(() => props.remote)); // loaded once before render; never changes
 
   void app.guides.load();
 

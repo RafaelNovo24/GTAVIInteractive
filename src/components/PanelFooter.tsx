@@ -1,18 +1,8 @@
 import { copy } from "../copy";
 import { LICENSE_URL } from "../repo";
-import { BASE, useApp } from "../state";
-import { Sponsor } from "./Sponsor";
+import { useApp } from "../state";
 import { For } from "solid-js";
 import { lang, LANGS, setLang, t, type Lang } from "../i18n";
-
-/** The panel's foot: only the sponsor link stays in sight; the rest lives in the ⋯ menu. */
-export function PanelFooter() {
-  return (
-    <footer>
-      <Sponsor />
-    </footer>
-  );
-}
 
 /** The ⋯ menu's contents: sharing, language and the links that used to fill the footer. */
 export function MoreMenu() {
@@ -43,7 +33,6 @@ export function MoreMenu() {
         <For each={Object.entries(LANGS)}>{([code, name]) => <option value={code}>{name}</option>}</For>
       </select>
       <div class="links">
-        <a href={`${BASE}browse/`}>{t("browse")}</a>
         <a href={LICENSE_URL} target="_blank" rel="noopener">
           CC BY 4.0
         </a>
