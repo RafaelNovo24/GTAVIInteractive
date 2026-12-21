@@ -43,6 +43,8 @@ export type Item = {
   /** Translated type and description prose, where there is an up-to-date translation. */
   l10n?: { type?: string; description?: string };
 };
+/** A name written on the map: a county, town, district, bay, hill... z is the zoom it appears at. */
+export type PlaceLabel = { name: string; kind: string; x: number; y: number; z: number };
 export type District = { name: string; x: number; y: number; rings: [number, number][][] };
 
 const json = async <T>(path: string): Promise<T> => {
@@ -111,12 +113,13 @@ export function pinFor(
 const NO_L10N: L10n = {};
 
 export async function loadData() {
-  const [cats, locations, places, districts, pinList, l10n] = await Promise.all([
+  const [cats, locations, places, districts, pinList, placeLabels, l10n] = await Promise.all([
     json<{ groups: string[]; kinds: Omit<Kind, "orig">[] }>("data/categories.json"),
     json<Omit<Item, "pin" | "label" | "l10n">[]>("data/locations.json"),
     json<Omit<Item, "pin" | "label" | "l10n">[]>("data/places.json"),
     json<District[]>("data/districts.json"),
     json<string[]>("icons/pins/index.json").catch(() => []),
+    json<PlaceLabel[]>("data/labels.json").catch(() => []),
     // A missing translation leaves the data in English rather than stopping the map.
     lang === "en"
       ? NO_L10N
@@ -161,6 +164,8 @@ export async function loadData() {
     kindPin,
     shownKinds,
     districts,
+    /** Place names from gtadb.org, without the districts, which have their own clickable names. */
+    placeLabels: placeLabels.filter((l) => !districts.some((d) => d.name === l.name)),
     defaultKinds: shownKinds.filter((k) => k.group !== "Places").map((k) => k.key),
     /** What the 100% checklist filter shows. */
     completionKinds: shownKinds.filter((k) => k.completion).map((k) => k.key),

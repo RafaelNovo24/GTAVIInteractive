@@ -7,9 +7,9 @@ set -euo pipefail
 HOST="${1:-dev@192.168.10.87}"
 cd "$(dirname "$0")/.."
 
-pnpm build
+if command -v pnpm >/dev/null; then pnpm build; else npx -y pnpm@12.21.0 build; fi
 echo "Copying to $HOST:~/gta6-map ..."
-tar cf - dist server -C deploy server-compose.yml | ssh "$HOST" '
+tar cf - dist server -C deploy server-compose.yml | ssh -o ServerAliveInterval=15 "$HOST" '
   set -e
   mkdir -p ~/gta6-map/data && cd ~/gta6-map
   rm -rf new && mkdir new && tar xf - -C new

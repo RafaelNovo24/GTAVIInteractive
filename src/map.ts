@@ -330,6 +330,44 @@ export async function createMap(o: MapOptions) {
         x.stroke();
       }
     });
+  // Place names, drawn to sprites so no font files have to be served. Each kind has its own lettering.
+  const LABEL_STYLE: Record<string, { font: string; fill: string; upper?: boolean; spacing?: number }> = {
+    ocean: { font: "italic 500 16px", fill: "#D9F1FA", spacing: 2 },
+    water: { font: "italic 500 12px", fill: "#D9F1FA" },
+    county: { font: "600 13px", fill: "#F5EFE6", upper: true, spacing: 3 },
+    municipality: { font: "700 15px", fill: "#FFFFFF" },
+    district: { font: "600 12.5px", fill: "#F5EFE6" },
+    neighborhood: { font: "500 12px", fill: "#F5EFE6" },
+    locality: { font: "500 12px", fill: "#F5EFE6" },
+    area: { font: "italic 500 12px", fill: "#F2D7A6" },
+    natural: { font: "italic 600 12.5px", fill: "#CDE8B5" },
+    property: { font: "500 11.5px", fill: "#E3E8F0" },
+  };
+  function labelSprite(i: number): Sprite {
+    const l = o.data.placeLabels[i];
+    const st = LABEL_STYLE[l.kind] ?? LABEL_STYLE.area;
+    const text = st.upper ? l.name.toUpperCase() : l.name;
+    const font = `${st.font} Archivo, system-ui, sans-serif`;
+    const set = (x: CanvasRenderingContext2D) => {
+      x.font = font;
+      if ("letterSpacing" in x) x.letterSpacing = `${st.spacing ?? 0}px`;
+    };
+    const probe = document.createElement("canvas").getContext("2d")!;
+    set(probe);
+    const w = Math.ceil(probe.measureText(text).width) + 10,
+      h = 24;
+    return makeSprite(`lbl:${i}`, w, h, w / 2, h / 2, (x) => {
+      set(x);
+      x.textAlign = "center";
+      x.textBaseline = "middle";
+      x.lineJoin = "round";
+      x.lineWidth = 3.5;
+      x.strokeStyle = "rgba(9,19,33,.8)";
+      x.strokeText(text, w / 2, h / 2 + 1);
+      x.fillStyle = st.fill;
+      x.fillText(text, w / 2, h / 2 + 1);
+    });
+  }
   const badgeUrl = (kind: string) => badge(kind, 12, false, false).toDataURL();
   const itemIcon = (it: Item) => (it.pin && PINS[it.pin] ? `icons/pins/${it.pin}.webp` : badgeUrl(it.kind));
   const kindIcon = (kind: string) => {
@@ -462,6 +500,18 @@ export async function createMap(o: MapOptions) {
     })),
   };
 
+  const labelData: GeoJSON.FeatureCollection<GeoJSON.Point> = {
+    type: "FeatureCollection",
+    features: o.data.placeLabels.map((l, i) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: lngLat(l.x, l.y) },
+      properties: { i, mz: toMapZoom(l.z) },
+    })),
+  };
+  const SEA = "#2f90b0"; // the in-game tiles' open water, for where they end
+  const shown = (on: boolean) => (on ? "visible" : "none") as "visible" | "none";
+  // The base source only ever holds this project's own drawings; the in-game map has its own source.
+  const ownStyle = (style: string) => (style === "game" ? "night" : style);
   const tileUrl = (style: string) => `${new URL("gtatile", BASE).href}/${style}/{z}/{x}/{y}`;
   const attribution = `<a href="${REPO_URL}" target="_blank" rel="noopener">Open GTA 6 Map</a> (<a href="${LICENSE_URL}" target="_blank" rel="noopener">CC BY 4.0</a>)`;
   const hovered = (on: number, off: number): ExpressionSpecification => [
@@ -475,13 +525,24 @@ export async function createMap(o: MapOptions) {
     sources: {
       base: {
         type: "raster",
-        tiles: [tileUrl(filters.style)],
+        tiles: [tileUrl(ownStyle(filters.style))],
         tileSize: 512,
         minzoom: 3, // folder level -2 (coords.ts)
         maxzoom: 10, // folder level 5; MapLibre stretches it past that
         bounds: [...lngLat(TILES.minX, TILES.maxY), ...lngLat(TILES.maxX, TILES.minY)],
-        attribution,
       },
+      // The in-game map, from gtadb.org: 256 px tiles at folder levels -1 to 6.
+      game: {
+        type: "raster",
+        tiles: [tileUrl("game")],
+        tileSize: 256,
+        minzoom: 4,
+        maxzoom: 11,
+        bounds: [...lngLat(0, 1024), ...lngLat(768, 0)],
+        attribution:
+          '<a href="https://map.gtadb.org" target="_blank" rel="noopener">GTA VI Map Tiles: gtadb.org</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)',
+      },
+      labels: { type: "geojson", data: labelData },
       districts: { type: "geojson", data: districtData, promoteId: "name" },
       areas: { type: "geojson", data: areaData() },
       guide: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
@@ -489,7 +550,9 @@ export async function createMap(o: MapOptions) {
       pins: {
         type: "geojson",
         data: pinData(),
-        cluster: true,
+        // Every pin is drawn on its own at every zoom: no grouping into count bubbles. Zoomed out they
+        // shrink instead (icon-size on the pins layer). Set to true to bring the bubbles back.
+        cluster: false,
         clusterMaxZoom: toMapZoom(CLUSTER_BELOW) - 1,
         clusterRadius: CLUSTER_RADIUS,
         clusterProperties: Object.fromEntries(
@@ -498,7 +561,14 @@ export async function createMap(o: MapOptions) {
       },
     },
     layers: [
-      { id: "base", type: "raster", source: "base" },
+      {
+        id: "sea",
+        type: "background",
+        layout: { visibility: shown(filters.style === "game") },
+        paint: { "background-color": SEA },
+      },
+      { id: "base", type: "raster", source: "base", layout: { visibility: shown(filters.style !== "game") } },
+      { id: "game", type: "raster", source: "game", layout: { visibility: shown(filters.style === "game") } },
       {
         id: "district-fill",
         type: "fill",
@@ -529,6 +599,18 @@ export async function createMap(o: MapOptions) {
         source: "areas",
         paint: { "line-color": ["get", "colour"], "line-width": 2, "line-opacity": 0.8 },
       },
+      // Place names: more of them the closer you look, never overlapping each other.
+      {
+        id: "place-names",
+        type: "symbol",
+        source: "labels",
+        filter: ["<=", ["get", "mz"], ["zoom"]],
+        layout: {
+          "icon-image": ["concat", "lbl|", ["to-string", ["get", "i"]]],
+          "icon-padding": 6,
+          "symbol-sort-key": ["get", "mz"],
+        },
+      },
       {
         id: "clusters",
         type: "symbol",
@@ -544,6 +626,8 @@ export async function createMap(o: MapOptions) {
         layout: {
           "icon-image": ["step", ["zoom"], sized("10"), toMapZoom(PIN_GROWS_AT), sized("12")],
           "icon-anchor": "bottom",
+          // Small when the whole map is in view, so thousands of pins stay readable; full size from zoom 2.
+          "icon-size": ["interpolate", ["linear"], ["zoom"], toMapZoom(-1), 0.4, toMapZoom(0.5), 0.55, toMapZoom(2), 1],
           "icon-offset": ["step", ["zoom"], tailGap(7), toMapZoom(PIN_GROWS_AT), tailGap(8)],
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
@@ -653,6 +737,7 @@ export async function createMap(o: MapOptions) {
     else if (type === "badge") s = badge(a, Number(b), c === "true");
     else if (type === "step") s = stepSprite(Number(a), b as keyof typeof STEP_FILL);
     else if (type === "mine") s = mineSprite(a, b === "true");
+    else if (type === "lbl") s = labelSprite(Number(a));
     else return;
     map.addImage(id, s.getContext("2d")!.getImageData(0, 0, s.width, s.height), {
       pixelRatio: devicePixelRatio || 1,
@@ -692,7 +777,7 @@ export async function createMap(o: MapOptions) {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && placing) setPlacing(false);
   });
-  map.addControl(new AttributionControl({ compact: false }), mirror("bottom-right"));
+  map.addControl(new AttributionControl({ compact: false, customAttribution: attribution }), mirror("bottom-right"));
   map.addControl(new NavigationControl({ showCompass: false }), mirror("bottom-right"));
 
   // --- Popups --------------------------------------------------------------------------------
@@ -1068,6 +1153,7 @@ export async function createMap(o: MapOptions) {
     const show = filters.labels ? "visible" : "none";
     map.setLayoutProperty("district-fill", "visibility", show);
     map.setLayoutProperty("district-line", "visibility", show);
+    map.setLayoutProperty("place-names", "visibility", show);
     for (const l of labels) {
       if (filters.labels) l.addTo(map);
       else l.remove();
@@ -1123,7 +1209,12 @@ export async function createMap(o: MapOptions) {
     kindIcon,
     itemIcon,
     setFilters(f: Filters) {
-      if (f.style !== filters.style) map.getSource<RasterTileSource>("base")!.setTiles([tileUrl(f.style)]);
+      if (f.style !== filters.style) {
+        if (f.style !== "game") map.getSource<RasterTileSource>("base")!.setTiles([tileUrl(f.style)]);
+        map.setLayoutProperty("base", "visibility", shown(f.style !== "game"));
+        map.setLayoutProperty("game", "visibility", shown(f.style === "game"));
+        map.setLayoutProperty("sea", "visibility", shown(f.style === "game"));
+      }
       filters = f;
       render();
     },

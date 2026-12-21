@@ -35,5 +35,6 @@ export function tilePath(style: string, z: number, x: number, y: number): string
     shift = (OFFSET / 1024) * 4 * 2 ** f;
   const tx = x - shift,
     ty = y - shift;
-  return `${f < 0 ? "tiles-low" : "tiles"}/${style}/${f}/${f},${ty},${tx}.webp`;
+  // The in-game tiles (gtadb.org) are JPEG; this project's own drawings are WebP.
+  return `${f < 0 ? "tiles-low" : "tiles"}/${style}/${f}/${f},${ty},${tx}.${style === "game" ? "jpg" : "webp"}`;
 }

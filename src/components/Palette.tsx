@@ -89,10 +89,10 @@ export function Palette(props: {
       id: "base-map",
       glyph: "☾",
       label: t("baseMap"),
-      detail: `${t("night")} / ${t("day")}`,
-      state: t(f().style),
+      detail: `Game / ${t("night")} / ${t("day")}`,
+      state: f().style === "game" ? "Game" : t(f().style as "night" | "day"),
       stay: true,
-      run: () => app.setFilters({ style: f().style === "night" ? "day" : "night" }),
+      run: () => app.setFilters({ style: f().style === "game" ? "night" : f().style === "night" ? "day" : "game" }),
     },
     {
       id: "labels",

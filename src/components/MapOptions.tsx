@@ -7,6 +7,7 @@ import { MoreMenu } from "./PanelFooter";
 import { L } from "../mine";
 
 const STYLES: { value: Style; label: () => string }[] = [
+  { value: "game", label: () => "Game" },
   { value: "night", label: () => t("night") },
   { value: "day", label: () => t("day") },
 ];
